@@ -18,9 +18,11 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Recherche d'une nouvelle version d'OpenPU (releases GitHub) : proposition d'ouvrir la page de
   téléchargement dans le navigateur ; `openpu-cli app-update`.
 - Licence MIT (`LICENSE`, en-têtes SPDX).
+- Intégration continue GitHub Actions : compilation et tests sur Linux x86_64 et arm64, ASan/UBSan.
 
 ### Prévu
 - Paquets Linux `.deb`, Flatpak et AppImage ; paquet Haiku `.hpkg`.
+- À partir de 1.0.0, binaires joints à chaque release, x86_64 et arm64.
 
 ### Modifié
 - Le dépôt principal est désormais https://github.com/yann64/openpu (Gitea reste un miroir).

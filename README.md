@@ -22,7 +22,9 @@ C'est une alternative à l'application officielle « Peugeot Update » (Windows/
 - [x] Traductions gettext (anglais, français)
 - [ ] USB Haiku (Storage Kit)
 - [ ] UI Haiku
+- [x] Intégration continue GitHub Actions (Linux x86_64 + arm64)
 - [ ] Paquets Linux : `.deb`, Flatpak et AppImage ; Haiku : `.hpkg`
+- [ ] Binaires x86_64 + arm64 joints à chaque release (à partir de 1.0.0)
 
 ## Architecture
 ```
