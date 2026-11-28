@@ -69,8 +69,14 @@ stop)
     ;;
 ssh)
     shift
-    exec ssh -p "$SSH_PORT" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+    exec ssh -p "$SSH_PORT" -i "$VM_DIR/id_ed25519" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
         user@127.0.0.1 "$@"
+    ;;
+sync)
+    # Copy the working tree (without .git) to ~/openpu in the VM.
+    SRC=$(cd "$(dirname "$0")/.." && pwd)
+    tar -C "$SRC" --exclude=.git -cf - . | "$0" ssh "mkdir -p openpu && tar -xf - -C openpu"
+    echo "synced $SRC -> VM:~/openpu"
     ;;
 status)
     running && echo "running (pid $(cat "$PIDFILE"))" || echo "stopped"

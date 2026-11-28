@@ -6,6 +6,7 @@ usage: python3 tools/qmp.py [--socket PATH] COMMAND...
   click X Y [right|double]  click at screen pixel X,Y (needs a usb-tablet device)
   move X Y                  move the pointer
   type TEXT                 type text with a US keyboard layout
+  typefile FILE             type the content of FILE (newlines press Return)
   key COMBO...              press key combos, e.g. ret, tab, ctrl-alt-delete, alt-f4
   powerdown                 ACPI power button
   hmp COMMAND               human monitor command (prints the answer)
@@ -125,8 +126,10 @@ def keys_for(ch):
 
 
 def press(q, names):
-    q.cmd("send-key", keys=[{"type": "qcode", "data": n} for n in names], **{"hold-time": 50})
-    time.sleep(0.03)
+    # send-key returns before QEMU replays the keys: wait longer than the hold time, or
+    # consecutive keys overlap (and a held shift leaks into the next characters).
+    q.cmd("send-key", keys=[{"type": "qcode", "data": n} for n in names], **{"hold-time": 30})
+    time.sleep(0.08)
 
 
 def main():
@@ -152,6 +155,10 @@ def main():
     elif cmd == "type":
         for ch in " ".join(rest):
             press(q, keys_for(ch))
+    elif cmd == "typefile":
+        with open(rest[0], encoding="utf-8") as f:
+            for ch in f.read():
+                press(q, keys_for(ch))
     elif cmd == "key":
         for combo in rest:
             press(q, combo.split("-"))

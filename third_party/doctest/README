@@ -1,0 +1,2 @@
+doctest 2.4.12 single header (https://github.com/doctest/doctest), MIT license.
+Used by the unit tests only when no system doctest package is found (e.g. Haiku).

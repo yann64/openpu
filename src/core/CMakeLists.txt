@@ -24,6 +24,10 @@ target_link_libraries(openpu_core
 # USB backend
 if(HAIKU)
   target_sources(openpu_core PRIVATE usb_haiku.cpp)
+  # The disk device API (BDiskDevice, BPartition) lives in the private Storage Kit headers.
+  find_path(HAIKU_PRIVATE_STORAGE DiskDevice.h PATHS /boot/system/develop/headers/private/storage REQUIRED)
+  target_include_directories(openpu_core SYSTEM PRIVATE ${HAIKU_PRIVATE_STORAGE}
+    /boot/system/develop/headers/private/shared)
   target_link_libraries(openpu_core PUBLIC be)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   find_package(PkgConfig REQUIRED)
