@@ -6,6 +6,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Ajouté
 - Interface graphique GTK4 (gtkmm) : véhicules, ajout par VIN, mises à jour disponibles, choix du
   dossier, téléchargement avec reprise, choix de la clé USB, écriture, guide d'installation.
@@ -40,5 +42,6 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Qualité : tests doctest, ASan/UBSan, valgrind, clang-tidy, cppcheck (`tools/check.sh`), test USB
   de bout en bout sur image loop (`tools/e2e-usb.sh`).
 
-[Unreleased]: https://github.com/yann64/openpu/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/yann64/openpu/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/yann64/openpu/releases/tag/v0.2.0
 [0.1.0]: https://github.com/yann64/openpu/releases/tag/v0.1.0
