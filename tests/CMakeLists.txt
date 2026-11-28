@@ -9,6 +9,7 @@ add_executable(openpu_tests
   test_download.cpp
   test_archive.cpp
   test_storage.cpp
+  test_usb.cpp
 )
 find_package(LibArchive REQUIRED)
 target_link_libraries(openpu_tests PRIVATE openpu_core openpu_warnings LibArchive::LibArchive)

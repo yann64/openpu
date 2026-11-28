@@ -12,7 +12,8 @@ C'est une alternative à l'application officielle « Peugeot Update » (Windows/
 - [x] Analyse de l'application existante : voir [`docs/analysis/`](docs/analysis/)
 - [x] Cœur C++ : VIN, API Majestic, modèles, CLI `check`
 - [x] Cœur C++ : téléchargement avec reprise, licence, tar (vérif + extraction), réglages et véhicules
-- [ ] Cœur C++ : USB (UDisks2 / Haiku), orchestration (Job)
+- [x] USB Linux (UDisks2 : liste, MBR + FAT32, montage, éjection) + écriture de la mise à jour
+- [ ] USB Haiku (Storage Kit)
 - [ ] UI GTK4 (Linux)
 - [ ] UI Haiku
 - [ ] Paquets `.deb`, Flatpak et `.hpkg`
@@ -32,8 +33,12 @@ src/ui-haiku  interface BeAPI
 ## Compiler (Linux / WSL)
 ```sh
 sudo apt install build-essential cmake ninja-build pkg-config libcurl4-openssl-dev \
-    libarchive-dev nlohmann-json3-dev doctest-dev valgrind clang-tidy cppcheck
+    libarchive-dev nlohmann-json3-dev doctest-dev libglib2.0-dev valgrind clang-tidy cppcheck
 cmake --preset debug && cmake --build --preset debug && ctest --preset debug
 ../build-openpu/debug/src/cli/openpu-cli check VF3XXXXXXXXXXXXXX
 tools/check.sh      # tests + ASan/UBSan + valgrind + clang-tidy + cppcheck
+
+# test USB de bout en bout sur une image loop (paquets udisks2 dosfstools mtools)
+sudo tools/dev-polkit.sh install   # WSL/CI uniquement : polkit sans agent
+tools/e2e-usb.sh ../build-openpu/debug/src/cli/openpu-cli --license X.key update.tar
 ```
