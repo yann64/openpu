@@ -1,50 +1,49 @@
-# API Majestic (PSA / Stellantis) — utilisée par « Peugeot Update » 1.6.1
+# Majestic API (PSA / Stellantis) as used by "Peugeot Update" 1.6.1
 
-Source : sources TypeScript embarquées dans `resources/app.asar` (`src/environments`,
+Sources: the TypeScript sources shipped in `resources/app.asar` (`src/environments`,
 `src/app/services/{vehicle,update}.service.ts`, `electron/{rangeDownload,downloadManagement}.ts`)
-et journal `%APPDATA%\Peugeot Update\log.log`.
+and the log file `%APPDATA%\Peugeot Update\log.log`.
 
-Aucune authentification utilisateur : pas d'OAuth, pas de cookie, pas de jeton.
-Seul un `client_id` applicatif, fixe, est passé en query string.
+There is no user authentication: no OAuth, no cookie, no token. Only a fixed application
+`client_id` is passed in the query string.
 
-| Constante | Valeur (marque Peugeot) |
+| Constant | Value (Peugeot build) |
 |---|---|
 | `apiAvailableUpdates` | `https://api.groupe-psa.com/applications/majesticf/v1/getAvailableUpdate` |
 | `apiDevices` | `https://api.groupe-psa.com/applications/majesticf/v1/devices/` |
 | `clientId` | `?client_id=20a4cf7c-f5fb-41d5-9175-a6e23b9880e5` |
 | `regExpVin` | `^V[FR]{1}3[A-Z0-9]{14}$` |
 
-Les autres marques du groupe (Citroën, DS, Opel…) utilisent probablement le même backend
-avec un `client_id` différent : OpenPU rend ces valeurs configurables.
+The group's other brands (Citroën, DS, Opel…) probably use the same backend with a different
+`client_id`, so OpenPU makes these values configurable.
 
-## 1. Liste des calculateurs : `GET devices/{VIN}`
+## 1. Head units of a vehicle: `GET devices/{VIN}`
 
 ```
 GET https://api.groupe-psa.com/applications/majesticf/v1/devices/{VIN}?client_id=…
 ```
 
-Réponse 200 :
+200 response:
 ```json
 { "vin": "VR3XXXXXXXXXXXXXX", "requestDate": "…", "devices": [ { "ecuType": "RCC_EU_…" } ] }
 ```
-- **404** ⇒ VIN inconnu (traité comme « véhicule inexistant », pas comme une erreur réseau).
-- Autre erreur HTTP ⇒ erreur serveur ; statut 0 ⇒ erreur réseau.
+- **404** means the VIN is unknown (treated as "no such vehicle", not as a network error).
+- Any other HTTP error is a server error; status 0 is a network error.
 
-### Classification `ecuType`
-`prefix = ecuType.split('_')[0]`, comparaison insensible à la casse :
+### `ecuType` classification
+`prefix = ecuType.split('_')[0]`, compared case-insensitively:
 
-| Préfixe | Type | Lien guide (`wave`) |
+| Prefix | Type | Guide link (`wave`) |
 |---|---|---|
 | `RCC` | `rcc` | `path_guide_rcc` |
 | `AIO` | `aio` | `path_guide_aio` |
-| `NAC` | `nac` | dernier segment `WAVE1..4` → `path_guide_wave_1..4`, sinon `path_guide_wave_default` |
-| `CRONY…` (5 premiers caractères) | `crony_nav` / `crony_nonav` | `CRONY2_EU_VAR{1..4}_WAVE1` → `path_guide_crony_{1..4}` |
+| `NAC` | `nac` | last segment `WAVE1..4` → `path_guide_wave_1..4`, otherwise `path_guide_wave_default` |
+| `CRONY…` (first 5 characters) | `crony_nav` / `crony_nonav` | `CRONY2_EU_VAR{1..4}_WAVE1` → `path_guide_crony_{1..4}` |
 
-Seuls les devices dont le préfixe est reconnu sont retenus. Il faut **exactement un**
-device valide pour obtenir un lien de guide. S'il y a au moins un device valide mais pas de lien,
-le véhicule « existe » avec un type vide.
+Only devices with a known prefix are kept. A guide link requires **exactly one** valid device. With
+at least one valid device but no link, the vehicle "exists" with an empty type.
 
-## 2. Mises à jour disponibles : `POST getAvailableUpdate`
+## 2. Available updates: `POST getAvailableUpdate`
 
 ```
 POST https://api.groupe-psa.com/applications/majesticf/v1/getAvailableUpdate?client_id=…
@@ -53,8 +52,8 @@ Content-Type: application/json
 { "vin": "VF3…", "softwareTypes": [ { "softwareType": "rcc-firmware" }, { "softwareType": "map-eur" } ] }
 ```
 
-### Types de logiciel
-| Constante | `softwareType` |
+### Software types
+| Constant | `softwareType` |
 |---|---|
 | SOFT_FW_OVIP (NAC) | `ovip-int-firmware-version` |
 | SOFT_FW_RCC | `rcc-firmware` |
@@ -64,21 +63,21 @@ Content-Type: application/json
 | SOFT_CARTO | `map-eur` |
 | SOFT_CARTO_CRONY | `crony2-map-western_europe` |
 
-**Ajout d'un véhicule** (`checkVehicle`) : les 7 types sont envoyés, en parallèle de `devices/{VIN}`.
-Pour Crony, si la réponse contient une entrée `crony2-software-nonav` avec un `update[0].updateId`,
-le type est `crony_nonav`, sinon `crony_nav`.
+**Adding a vehicle** (`checkVehicle`): all 7 types are requested, in parallel with `devices/{VIN}`.
+For Crony, the type is `crony_nonav` when the answer has a `crony2-software-nonav` entry with an
+`update[0].updateId`, `crony_nav` otherwise.
 
-**Recherche de mises à jour** (`getUpdates`) : 2 types selon le type de véhicule.
+**Looking for updates** (`getUpdates`): 2 types depending on the vehicle type.
 
-| Type véhicule | Firmware | Cartographie |
+| Vehicle type | Firmware | Map |
 |---|---|---|
 | `nac` | `ovip-int-firmware-version` | `map-eur` |
 | `rcc` | `rcc-firmware` | `map-eur` |
-| `aio` (et défaut) | `aio-firmware` | `map-eur` |
+| `aio` (and default) | `aio-firmware` | `map-eur` |
 | `crony_nav` | `crony2-software-nav` | `crony2-map-western_europe` |
-| `crony_nonav` | `crony2-software-nonav` | — (`null` envoyé) |
+| `crony_nonav` | `crony2-software-nonav` | — (`null` sent) |
 
-### Réponse
+### Response
 ```json
 {
   "requestResult": "OK",
@@ -91,8 +90,8 @@ le type est `crony_nonav`, sinon `crony_nav`.
       "currentSoftwareVersion": "…",
       "update": [
         {
-          "updateId": "005…",            // 18 chiffres, chaîne
-          "updateSize": "8390000000",    // chaîne, octets
+          "updateId": "005…",            // 18 digits, as a string
+          "updateSize": "8390000000",    // string, bytes
           "updateVersion": "…",
           "updateDate": "…",
           "updateURL": "https://majestic-web.mpsa.com/mjf00-web/rest/UpdateDownload?updateId=…&uin=…&type=fw",
@@ -103,69 +102,70 @@ le type est `crony_nonav`, sinon `crony_nav`.
   ]
 }
 ```
-Une mise à jour n'est retenue que si `requestResult == "OK"`, `updateRequestResult == "OK"`,
-`update` est non vide et `updateURL` est une URL valide.
+An update is used only if `requestResult == "OK"`, `updateRequestResult == "OK"`, `update` is not
+empty and `updateURL` is a valid URL.
 
-> Note : l'app d'origine trie `update[]` avec `a.updateDate - b.updateDate` sur des chaînes, ce qui
-> donne `NaN` : le tri n'a donc aucun effet et c'est `update[0]` qui est pris. OpenPU prend aussi
-> `update[0]`, sauf si plusieurs entrées ont des dates ISO comparables, auquel cas il prend la plus récente.
+> Note: the original application sorts `update[]` with `a.updateDate - b.updateDate` on strings,
+> which yields `NaN`: the sort has no effect and `update[0]` is used. OpenPU also uses `update[0]`,
+> unless several entries have comparable ISO dates, in which case it takes the most recent one.
 
-`uin` est l'identifiant du calculateur (20 caractères hexadécimaux). Il est encodé dans les URLs
-renvoyées, et le client n'a jamais à le connaître.
+`uin` is the head unit identifier (20 hexadecimal characters). It is embedded in the returned URLs;
+the client never needs to know it.
 
-## 3. Téléchargements (`majestic-web.mpsa.com`)
+## 3. Downloads (`majestic-web.mpsa.com`)
 
-| URL | Rôle |
+| URL | Role |
 |---|---|
-| `…/mjf00-web/rest/UpdateDownload?updateId=&uin=&type=fw` | redirige (3xx) vers le CDN `https://ds4emloty3shq.cloudfront.net/<FOURNISSEUR>/<HU_REGION>/<softwareType>/<fichier>.tar` |
-| `…/mjf00-web/rest/LicenseDownload?mediaVersion=&uin=` | fichier licence, nom donné par `Content-Disposition: …filename=<nom>` (`license_<UIN>.key` ou `licenses_<updateId>_<yyyyMMddHHmmss>.tar`) |
+| `…/mjf00-web/rest/UpdateDownload?updateId=&uin=&type=fw` | redirects (3xx) to the CDN `https://ds4emloty3shq.cloudfront.net/<SUPPLIER>/<HU_REGION>/<softwareType>/<file>.tar` |
+| `…/mjf00-web/rest/LicenseDownload?mediaVersion=&uin=` | license file, named by `Content-Disposition: …filename=<name>` (`license_<UIN>.key` or `licenses_<updateId>_<yyyyMMddHHmmss>.tar`) |
 
-### Nom de fichier
-- Firmware/carte : dernier segment du chemin de l'**URL finale** (après redirections), sans query.
-- Licence : HEAD, puis `Content-Disposition` découpé sur `filename=`. À défaut, dernier segment de l'URL.
-- Les noms sont résolus **séquentiellement**. Commentaire d'origine : deux requêtes simultanées
-  vers Majestic échouent parfois toutes les deux.
+### File names
+- Firmware/map: last path segment of the **final URL** (after redirects), without the query.
+- License: HEAD, then `Content-Disposition` split on `filename=`; otherwise the last URL segment.
+- Names are resolved **sequentially**. Comment in the original code: two simultaneous requests to
+  Majestic sometimes both fail.
 
-### Téléchargement avec reprise (`rangeDownload.ts`)
-1. `HEAD updateURL` (`Connection: keep-alive`), timeout 5 s, redirections suivies.
-   La réponse doit être un 200 avec un `content-length` non nul, qui donne la taille totale.
-2. Si `<dossier>/<fichier>` existe déjà, sa taille donne `have`. Si `have >= total`, le fichier est complet.
-3. `GET urlFinale` avec `Range: bytes=<have>-<total-1>`. On attend un **206** avec
-   `content-length == total-have` ; les données sont ajoutées en fin de fichier.
-   - Un 200 (pas de support Range) ou une longueur incorrecte ⇒ le fichier partiel est supprimé, on passe en
-     mode sans Range et on réessaie.
-4. Watchdog : 10 s sans données ⇒ abandon de la connexion, puis réessai.
-5. 5 réessais au maximum (cache de session vidé entre deux). Une erreur disque est fatale tout de suite.
-6. Pause et reprise : arrêt de la requête, puis on recommence à l'étape 1 (le fichier partiel est conservé).
+### Resumable download (`rangeDownload.ts`)
+1. `HEAD updateURL` (`Connection: keep-alive`), 5 s timeout, redirects followed. The answer must be
+   a 200 with a non-zero `content-length`, which gives the total size.
+2. If `<folder>/<file>` already exists, its size gives `have`. If `have >= total`, the file is complete.
+3. `GET finalUrl` with `Range: bytes=<have>-<total-1>`. A **206** with `content-length == total-have`
+   is expected; data is appended to the file.
+   - A 200 (no Range support) or a wrong length deletes the partial file, switches to non-Range mode
+     and retries.
+4. Watchdog: 10 s without data drops the connection, then retries.
+5. At most 5 retries (session cache cleared in between). A disk error is fatal immediately.
+6. Pause and resume: the request is stopped, then step 1 starts again (the partial file is kept).
 
-La licence est téléchargée **sans reprise** (`electron-dl`). Si le fichier existe déjà, il n'est pas retéléchargé.
+The license is downloaded **without resume** (`electron-dl`). An existing file is not downloaded again.
 
 ### Proxy
-`<install>/proxy.json` : `{http_proxy, https_proxy, no_proxy}`. OpenPU utilise les variables
-d'environnement standard (libcurl les gère nativement).
+`<install>/proxy.json`: `{http_proxy, https_proxy, no_proxy}`. OpenPU uses the standard environment
+variables (natively supported by libcurl).
 
-## 4. Observations sur l'API réelle (capture du 2026-11-28)
-- **Passerelle** (`X-Global-Transaction-ID`, de type IBM DataPower) : les réponses n'ont **pas de
-  `Content-Length`**, et la passerelle ferme la connexion TLS **sans `close_notify`**. OpenSSL 3
-  signale alors `unexpected eof while reading` (curl : code 56), alors que le corps est complet. Chromium
-  tolère ce cas, et OpenPU aussi, mais uniquement pour un corps délimité par la fermeture de la connexion.
-- Le JSON échappe `=` et `&` en `=` / `&` dans les URL. Il faut donc toujours décoder avant d'analyser.
-- `ecuType` réels : `NAC_EUR_WAVE2`, `NAC_EUR_WAVE4`, RCC (voir les fixtures).
-- `updateDate` est au format `yyyy-MM-dd HH:mm:ss.S`. `updateSize` est une chaîne.
-- **Cartographie NAC** : `updateURL` pointe directement vers le CDN TomTom
-  (`https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_<ver>-NAC_EUR_WAVE2.tar`), et `licenseURL` est vide.
-- `installerURL` est présent au niveau racine (une URL `UpdateDownload` sur `majestic.mpsa.com`). Son rôle est inconnu
-  et l'app d'origine ne l'utilise pas.
-- Un VIN inexistant renvoie **404** avec un corps HTML.
-- **Licence générée de façon asynchrone** : le premier `LicenseDownload` d'une mise à jour a renvoyé un 200
-  avec `Content-Disposition: filename=licenses_<updateId>_<yyyyMMddHHmmss>.tar` et un **corps vide**.
-  Un appel suivant renvoie le vrai `license_<UIN>.key` (environ 10 Ko). L'app officielle garde le fichier vide,
-  d'où les ENOENT et le « redémarrer l'app » de son journal. OpenPU supprime la réponse vide et réessaie
-  en allongeant progressivement le délai.
-- CDN firmware RCC (CloudFront) : `HEAD` → 200 + `Content-Length`, et `Range` → 206. La reprise a été vérifiée
-  (interruption à 1,59 Go puis reprise, environ 80 Mo/s).
-- Aucun en-tête particulier n'est requis : le User-Agent est libre, et HTTP/1.1 suffit (pas de négociation h2).
+## 4. Observations on the real API (capture of 2026-11-28)
+- **Gateway** (`X-Global-Transaction-ID`, IBM DataPower-like): responses have **no
+  `Content-Length`**, and the gateway closes the TLS connection **without `close_notify`**. OpenSSL 3
+  then reports `unexpected eof while reading` (curl error 56) although the body is complete. Chromium
+  tolerates it; so does OpenPU, but only for bodies delimited by the connection close.
+- The JSON escapes `=` and `&` as `=` / `&` in URLs: always decode before parsing.
+- Real `ecuType` values: `NAC_EUR_WAVE2`, `NAC_EUR_WAVE4`, RCC (see the test fixtures).
+- `updateDate` uses the `yyyy-MM-dd HH:mm:ss.S` format. `updateSize` is a string.
+- **NAC maps**: `updateURL` points directly to the TomTom CDN
+  (`https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_<ver>-NAC_EUR_WAVE2.tar`), and
+  `licenseURL` is empty.
+- `installerURL` is present at the root (an `UpdateDownload` URL on `majestic.mpsa.com`). Its role is
+  unknown and the original application does not use it.
+- An unknown VIN returns **404** with an HTML body.
+- **The license is generated asynchronously**: the first `LicenseDownload` of an update returned a
+  200 with `Content-Disposition: filename=licenses_<updateId>_<yyyyMMddHHmmss>.tar` and an **empty
+  body**. A later call returns the real `license_<UIN>.key` (about 10 KB). The official application
+  keeps the empty file, hence the ENOENT errors and "restart the app" in its log. OpenPU deletes the
+  empty answer and retries with an increasing delay.
+- RCC firmware CDN (CloudFront): `HEAD` → 200 + `Content-Length`, and `Range` → 206. Resuming was
+  verified (interrupted at 1.59 GB then resumed, about 80 MB/s).
+- No special header is required: any User-Agent works, and HTTP/1.1 is enough (no h2 negotiation).
 
-## 5. Mise à jour de l'application elle-même
-electron-updater, fournisseur générique `https://d1tik0o5ahgjm.cloudfront.net/peugeot/latest.yml`.
-Hors périmètre pour OpenPU.
+## 5. Updating the application itself
+electron-updater, generic provider `https://d1tik0o5ahgjm.cloudfront.net/peugeot/latest.yml`.
+Out of scope for OpenPU.

@@ -45,7 +45,7 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 ## [0.1.0] - 2026-11-28
 
 ### Added
-- Analysis of "Peugeot Update" 1.6.1 (`docs/analysis/`, in French).
+- Analysis of "Peugeot Update" 1.6.1 (`docs/analysis/`).
 - `libopenpu`: Majestic API client (VIN, head units, updates), resumable downloads (HTTP Range),
   license download (including the empty placeholder Majestic returns while generating it), tar
   archives (integrity check, safe extraction skipping `UpdateInfo.xml`), settings and vehicles
