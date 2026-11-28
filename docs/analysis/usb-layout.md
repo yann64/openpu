@@ -31,6 +31,12 @@ liste   = disques USB montés dont la taille > besoin
 ├── rcc_update/…               # contenu du tar firmware RCC (le nom dépend du calculateur)
 └── …                          # contenu du tar cartographie, extrait à la racine
 ```
+### Archive firmware RCC réelle (6_0432_23-2I44-1, 8 391 587 840 octets)
+- Format **ustar** standard (magic `ustar\000`), 16 entrées, uniquement des fichiers réguliers et des dossiers.
+- Premier membre : `UpdateInfo.xml` (racine), puis `rcc_update/…`.
+- Plus gros fichiers : `rcc_update/stc.A2.bsh.tar.bin` (2,70 Go), `stc.A1…` (2,68 Go) et `rfs.A2.wml.fp.tar.bin` (1,0 Go).
+  Tout tient sous la limite FAT32 de 4 Gio par fichier. Pour les cartes NAC (10,5 Go), c'est à vérifier.
+
 - Tout fichier dont le *basename* est `UpdateInfo.xml` est ignoré lors de l'extraction.
 - Le tar peut être sans « magic number » (`allowUnknownFormat`), donc il faut un lecteur tar tolérant
   (libarchive : `archive_read_support_format_tar` + `archive_read_support_format_raw` désactivé).

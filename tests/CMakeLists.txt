@@ -6,8 +6,12 @@ add_executable(openpu_tests
   test_models.cpp
   test_http.cpp
   test_api_client.cpp
+  test_download.cpp
+  test_archive.cpp
+  test_storage.cpp
 )
-target_link_libraries(openpu_tests PRIVATE openpu_core openpu_warnings)
+find_package(LibArchive REQUIRED)
+target_link_libraries(openpu_tests PRIVATE openpu_core openpu_warnings LibArchive::LibArchive)
 if(TARGET doctest::doctest)
   target_link_libraries(openpu_tests PRIVATE doctest::doctest)
 endif()

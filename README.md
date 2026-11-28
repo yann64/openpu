@@ -11,7 +11,8 @@ C'est une alternative à l'application officielle « Peugeot Update » (Windows/
 ## État
 - [x] Analyse de l'application existante : voir [`docs/analysis/`](docs/analysis/)
 - [x] Cœur C++ : VIN, API Majestic, modèles, CLI `check`
-- [ ] Cœur C++ : téléchargement avec reprise, tar, USB, Job
+- [x] Cœur C++ : téléchargement avec reprise, licence, tar (vérif + extraction), réglages et véhicules
+- [ ] Cœur C++ : USB (UDisks2 / Haiku), orchestration (Job)
 - [ ] UI GTK4 (Linux)
 - [ ] UI Haiku
 - [ ] Paquets `.deb`, Flatpak et `.hpkg`
@@ -31,7 +32,7 @@ src/ui-haiku  interface BeAPI
 ## Compiler (Linux / WSL)
 ```sh
 sudo apt install build-essential cmake ninja-build pkg-config libcurl4-openssl-dev \
-    libarchive-dev nlohmann-json3-dev doctest-dev
+    libarchive-dev nlohmann-json3-dev doctest-dev valgrind clang-tidy cppcheck
 cmake --preset debug && cmake --build --preset debug && ctest --preset debug
 ../build-openpu/debug/src/cli/openpu-cli check VF3XXXXXXXXXXXXXX
 tools/check.sh      # tests + ASan/UBSan + valgrind + clang-tidy + cppcheck

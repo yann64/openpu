@@ -157,6 +157,13 @@ d'environnement standard (libcurl les gère nativement).
 - `installerURL` est présent au niveau racine (une URL `UpdateDownload` sur `majestic.mpsa.com`). Son rôle est inconnu
   et l'app d'origine ne l'utilise pas.
 - Un VIN inexistant renvoie **404** avec un corps HTML.
+- **Licence générée de façon asynchrone** : le premier `LicenseDownload` d'une mise à jour a renvoyé un 200
+  avec `Content-Disposition: filename=licenses_<updateId>_<yyyyMMddHHmmss>.tar` et un **corps vide**.
+  Un appel suivant renvoie le vrai `license_<UIN>.key` (environ 10 Ko). L'app officielle garde le fichier vide,
+  d'où les ENOENT et le « redémarrer l'app » de son journal. OpenPU supprime la réponse vide et réessaie
+  en allongeant progressivement le délai.
+- CDN firmware RCC (CloudFront) : `HEAD` → 200 + `Content-Length`, et `Range` → 206. La reprise a été vérifiée
+  (interruption à 1,59 Go puis reprise, environ 80 Mo/s).
 - Aucun en-tête particulier n'est requis : le User-Agent est libre, et HTTP/1.1 suffit (pas de négociation h2).
 
 ## 5. Mise à jour de l'application elle-même
