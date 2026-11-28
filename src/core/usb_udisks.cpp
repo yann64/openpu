@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // UDisks2 backend (Linux): enumeration, FAT32 formatting, mounting and ejecting over D-Bus.
 // Authorisation is delegated to polkit, so no root privileges are needed in a desktop session.
 

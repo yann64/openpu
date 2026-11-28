@@ -13,12 +13,13 @@ add_library(openpu_core STATIC
   archive.cpp
   storage.cpp
   usb.cpp
+  job.cpp
+  app_update.cpp
 )
 target_include_directories(openpu_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(openpu_core
   PUBLIC CURL::libcurl Threads::Threads
   PRIVATE nlohmann_json::nlohmann_json LibArchive::LibArchive openpu_warnings)
-target_compile_definitions(openpu_core PRIVATE OPENPU_VERSION="${PROJECT_VERSION}")
 
 # USB backend
 if(HAIKU)
@@ -32,3 +33,18 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 else()
   target_sources(openpu_core PRIVATE usb_none.cpp)
 endif()
+
+# Version (regenerated at every build from `git describe`, rewritten only when it changes)
+find_package(Git QUIET)
+set(OPENPU_VERSION_CPP ${CMAKE_CURRENT_BINARY_DIR}/generated/version.cpp)
+add_custom_target(openpu_version
+  COMMAND ${CMAKE_COMMAND}
+          -DSOURCE_DIR=${PROJECT_SOURCE_DIR}
+          -DOUTPUT=${OPENPU_VERSION_CPP}
+          -DVERSION=${PROJECT_VERSION}
+          -DGIT_EXECUTABLE=${GIT_EXECUTABLE}
+          -P ${PROJECT_SOURCE_DIR}/cmake/GitVersion.cmake
+  BYPRODUCTS ${OPENPU_VERSION_CPP}
+  COMMENT "Computing the build version")
+target_sources(openpu_core PRIVATE ${OPENPU_VERSION_CPP})
+add_dependencies(openpu_core openpu_version)

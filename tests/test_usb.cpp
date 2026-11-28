@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/archive.hpp"
 #include "openpu/usb.hpp"
 
@@ -149,4 +150,32 @@ TEST_CASE("drive description")
     d.device = "/dev/sdb";
     d.size = 32000000000ULL;
     CHECK(d.description() == "SanDisk Ultra (/dev/sdb, 32.0 GB)");
+}
+
+#include "openpu/job.hpp"
+
+TEST_CASE("installation guide links")
+{
+    CHECK(guideUrl("path_guide_rcc", "fr").find("map-software-rcc-fr") != std::string::npos);
+    CHECK(guideUrl("path_guide_wave_4", "fr").find("map-software-nac-fr") != std::string::npos);
+    CHECK(guideUrl("path_guide_wave_default", "de").find("map-software-nac-en") != std::string::npos);
+    CHECK(guideUrl("path_guide_aio", "en").find("map-software-iao") != std::string::npos);
+    CHECK(guideUrl("path_guide_crony_2", "fr") == "https://www.stellantis.com/");
+    CHECK(guideUrl("", "fr").empty());
+}
+
+TEST_CASE("downloaded files give the write plan in the official order")
+{
+    DownloadedFiles f;
+    f.license = fs::path("/dl/license_X.key");
+    f.firmware = fs::path("/dl/fw.tar");
+    f.map = fs::path("/dl/map.tar");
+    auto plan = f.writePlan();
+    REQUIRE(plan.license.has_value());
+    CHECK(plan.archives == std::vector<fs::path>{"/dl/fw.tar", "/dl/map.tar"});
+
+    f.firmware.reset(); // map only: the license is not copied
+    plan = f.writePlan();
+    CHECK_FALSE(plan.license.has_value());
+    CHECK(plan.archives == std::vector<fs::path>{"/dl/map.tar"});
 }

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Full local quality gate: build + tests, ASan/UBSan tests, valgrind, clang-tidy, cppcheck.
 # usage: tools/check.sh [build-root]   (default: ~/build/openpu-check)
 set -eu
@@ -27,8 +28,20 @@ fi
 if command -v clang-tidy >/dev/null; then
     step "clang-tidy"
     # Only our sources; compile_commands.json comes from the debug build.
-    find "$SRC/src" -name '*.cpp' -print0 |
+    find "$SRC/src" -name '*.cpp' -not -path '*/ui-*' -print0 |
         xargs -0 clang-tidy -p "$OUT/debug" --quiet --warnings-as-errors='*'
+fi
+
+if pkg-config --exists gtkmm-4.0; then
+    step "GTK user interface build"
+    cmake -S "$SRC" -B "$OUT/gtk" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DOPENPU_WERROR=ON -DOPENPU_UI_GTK=ON \
+        -DOPENPU_BUILD_TESTS=OFF >/dev/null
+    cmake --build "$OUT/gtk"
+    if command -v clang-tidy >/dev/null; then
+        step "clang-tidy (GTK user interface)"
+        find "$SRC/src/ui-gtk" -name '*.cpp' -print0 |
+            xargs -0 clang-tidy -p "$OUT/gtk" --quiet --warnings-as-errors='*'
+    fi
 fi
 
 if command -v cppcheck >/dev/null; then

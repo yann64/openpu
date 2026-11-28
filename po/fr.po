@@ -1,0 +1,316 @@
+# French translation of OpenPU.
+msgid ""
+msgstr ""
+"Project-Id-Version: openpu\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Crony (navigation)"
+msgstr "Crony (avec navigation)"
+
+msgid "Crony (no navigation)"
+msgstr "Crony (sans navigation)"
+
+msgid "unknown head unit"
+msgstr "autoradio inconnu"
+
+msgid "version %1, %2"
+msgstr "version %1, %2"
+
+msgid "The update server cannot be reached. Check your Internet connection."
+msgstr "Le serveur de mises à jour est injoignable. Vérifiez votre connexion Internet."
+
+msgid "The update server returned an error. Try again later."
+msgstr "Le serveur de mises à jour a renvoyé une erreur. Réessayez plus tard."
+
+msgid "This VIN is not valid."
+msgstr "Ce VIN n'est pas valide."
+
+msgid "Your saved data cannot be read"
+msgstr "Vos données enregistrées sont illisibles"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "About OpenPU"
+msgstr "À propos d'OpenPU"
+
+msgid ""
+"Download Peugeot head unit updates (system and navigation map) and prepare the USB stick, on "
+"Linux and Haiku.\n"
+"\n"
+"Independent project, not affiliated with Stellantis or Peugeot."
+msgstr ""
+"Téléchargez les mises à jour de l'autoradio Peugeot (système et cartographie) et préparez la "
+"clé USB, sous Linux et Haiku.\n"
+"\n"
+"Projet indépendant, sans lien avec Stellantis ni Peugeot."
+
+msgid "Source code"
+msgstr "Code source"
+
+msgid "Cannot save the vehicle list"
+msgstr "Impossible d'enregistrer la liste des véhicules"
+
+msgid "My vehicles"
+msgstr "Mes véhicules"
+
+msgid "Add your vehicle with its VIN (17 characters, on the registration document, field E)."
+msgstr "Ajoutez votre véhicule avec son VIN (17 caractères, sur le certificat d'immatriculation, champ E)."
+
+msgid "Add a vehicle"
+msgstr "Ajouter un véhicule"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Check for updates"
+msgstr "Rechercher les mises à jour"
+
+msgid "download not finished"
+msgstr "téléchargement inachevé"
+
+msgid "Remove %1?"
+msgstr "Supprimer %1 ?"
+
+msgid "Downloaded files that were not written to a USB stick yet are deleted too."
+msgstr "Les fichiers téléchargés qui n'ont pas encore été copiés sur une clé USB seront aussi supprimés."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid ""
+"The VIN (vehicle identification number) is written in field E of the registration document and "
+"at the bottom of the windscreen."
+msgstr ""
+"Le VIN (numéro d'identification du véhicule) figure au champ E du certificat d'immatriculation "
+"et en bas du pare-brise."
+
+msgid "VIN"
+msgstr "VIN"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "e.g. 208 or Family car"
+msgstr "par ex. 208 ou Voiture familiale"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "A VIN has 17 characters and starts with VF3 or VR3."
+msgstr "Un VIN comporte 17 caractères et commence par VF3 ou VR3."
+
+msgid "Checking the vehicle…"
+msgstr "Vérification du véhicule…"
+
+msgid "This vehicle is unknown to the update service."
+msgstr "Ce véhicule est inconnu du service de mises à jour."
+
+msgid "This vehicle has no head unit that can be updated with a USB stick."
+msgstr "Ce véhicule n'a pas d'autoradio pouvant être mis à jour par clé USB."
+
+msgid "Download folder:"
+msgstr "Dossier de téléchargement :"
+
+msgid "Change…"
+msgstr "Modifier…"
+
+msgid "Installation guide"
+msgstr "Guide d'installation"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Looking for updates…"
+msgstr "Recherche des mises à jour…"
+
+msgid "No update is available: your head unit is up to date."
+msgstr "Aucune mise à jour disponible : votre autoradio est à jour."
+
+msgid "Select the updates to download:"
+msgstr "Sélectionnez les mises à jour à télécharger :"
+
+msgid "System (firmware)"
+msgstr "Système (firmware)"
+
+msgid "Navigation map"
+msgstr "Cartographie"
+
+msgid "Download folder"
+msgstr "Dossier de téléchargement"
+
+msgid "Cannot save the settings"
+msgstr "Impossible d'enregistrer les réglages"
+
+msgid "Not enough free space"
+msgstr "Espace libre insuffisant"
+
+msgid ""
+"%1 are needed in %2 but only %3 are free. If a previous download of these files is already in "
+"this folder, it will be resumed and may fit."
+msgstr ""
+"%1 sont nécessaires dans %2 mais seuls %3 sont libres. Si un téléchargement précédent de ces "
+"fichiers se trouve déjà dans ce dossier, il sera repris et pourra tenir."
+
+msgid "Download anyway"
+msgstr "Télécharger quand même"
+
+msgid "Downloading"
+msgstr "Téléchargement"
+
+msgid "You can close the application: the download will resume where it stopped next time."
+msgstr "Vous pouvez fermer l'application : le téléchargement reprendra là où il s'est arrêté."
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "License"
+msgstr "Licence"
+
+msgid "waiting"
+msgstr "en attente"
+
+msgid "Connecting…"
+msgstr "Connexion…"
+
+msgid "Cannot write the file: %1"
+msgstr "Impossible d'écrire le fichier : %1"
+
+msgid "The download failed: %1"
+msgstr "Le téléchargement a échoué : %1"
+
+msgid "Download interrupted"
+msgstr "Téléchargement interrompu"
+
+msgid "The files already downloaded are kept; start again to resume."
+msgstr "Les fichiers déjà téléchargés sont conservés ; relancez pour reprendre."
+
+msgid "done"
+msgstr "terminé"
+
+msgid "Time left: %1"
+msgstr "Temps restant : %1"
+
+msgid "(connection lost, attempt %1)"
+msgstr "(connexion perdue, tentative %1)"
+
+msgid "Prepare the USB stick"
+msgstr "Préparer la clé USB"
+
+msgid "This USB stick is too small."
+msgstr "Cette clé USB est trop petite."
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Erase and write"
+msgstr "Effacer et écrire"
+
+msgid "Computing the required size…"
+msgstr "Calcul de la taille nécessaire…"
+
+msgid "A downloaded file is damaged"
+msgstr "Un fichier téléchargé est endommagé"
+
+msgid "Download the update again."
+msgstr "Téléchargez à nouveau la mise à jour."
+
+msgid "Plug in a USB stick of at least %1. It will be completely erased and formatted (FAT32)."
+msgstr "Branchez une clé USB d'au moins %1. Elle sera entièrement effacée et formatée (FAT32)."
+
+msgid "USB drives cannot be listed: "
+msgstr "Impossible de lister les clés USB : "
+
+msgid "too small"
+msgstr "trop petite"
+
+msgid "No USB stick found. Plug one in, then refresh."
+msgstr "Aucune clé USB trouvée. Branchez-en une, puis actualisez."
+
+msgid "Erase %1?"
+msgstr "Effacer %1 ?"
+
+msgid "Everything on this USB stick will be lost."
+msgstr "Tout le contenu de cette clé USB sera perdu."
+
+msgid "Writing the USB stick"
+msgstr "Écriture de la clé USB"
+
+msgid "Do not unplug the USB stick."
+msgstr "Ne débranchez pas la clé USB."
+
+msgid "Checking the downloaded files…"
+msgstr "Vérification des fichiers téléchargés…"
+
+msgid "Permission to format the USB stick was refused."
+msgstr "L'autorisation de formater la clé USB a été refusée."
+
+msgid "The USB stick could not be prepared"
+msgstr "La clé USB n'a pas pu être préparée"
+
+msgid "Formatting the USB stick…"
+msgstr "Formatage de la clé USB…"
+
+msgid "Copying the license…"
+msgstr "Copie de la licence…"
+
+msgid "Copying the update…"
+msgstr "Copie de la mise à jour…"
+
+msgid "Ejecting the USB stick…"
+msgstr "Éjection de la clé USB…"
+
+msgid "The USB stick is ready"
+msgstr "La clé USB est prête"
+
+msgid ""
+"You can unplug the USB stick. With the engine running, plug it into the vehicle and follow the "
+"instructions on the screen. The installation can take a long time: do not stop the engine."
+msgstr ""
+"Vous pouvez débrancher la clé USB. Moteur tournant, branchez-la dans le véhicule et suivez les "
+"instructions à l'écran. L'installation peut être longue : ne coupez pas le moteur."
+
+msgid "Finish"
+msgstr "Terminer"
+
+msgid "Preferences"
+msgstr "Préférences"
+
+msgid "Check for a new version of OpenPU"
+msgstr "Rechercher une nouvelle version d'OpenPU"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "OpenPU is up to date"
+msgstr "OpenPU est à jour"
+
+msgid "Version %1 is the latest version."
+msgstr "La version %1 est la plus récente."
+
+msgid "Cannot check for a new version"
+msgstr "Impossible de rechercher une nouvelle version"
+
+msgid "OpenPU %1 is available"
+msgstr "OpenPU %1 est disponible"
+
+msgid "You are using version %1. Do you want to download the new version?"
+msgstr "Vous utilisez la version %1. Voulez-vous télécharger la nouvelle version ?"
+
+msgid "Later"
+msgstr "Plus tard"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "System language"
+msgstr "Langue du système"
+
+msgid "The new language is used the next time OpenPU starts."
+msgstr "La nouvelle langue sera utilisée au prochain démarrage d'OpenPU."
+
+msgid "Check for a new version of OpenPU at startup"
+msgstr "Rechercher une nouvelle version d'OpenPU au démarrage"

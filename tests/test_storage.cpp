@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/storage.hpp"
 
 #include "test_util.hpp"
@@ -91,6 +92,11 @@ TEST_CASE("settings round trip")
     CHECK(r.pending->firmware);
     CHECK_FALSE(r.pending->map);
     CHECK(r.pending->licenseFile == "license_X.key");
+    CHECK(r.checkAppUpdates); // default
+
+    s.checkAppUpdates = false;
+    s.save(file);
+    CHECK_FALSE(Settings::load(file).checkAppUpdates);
 }
 
 TEST_CASE("XDG paths")

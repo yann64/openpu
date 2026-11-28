@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/models.hpp"
 
 #include <algorithm>

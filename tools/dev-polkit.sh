@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # DEVELOPMENT ONLY (WSL / test VM): lets the invoking user run UDisks2 operations
 # (loop-setup, format, mount, power-off) without a polkit agent, so that the end-to-end
 # USB tests can run headless. Never install this on a real desktop machine.

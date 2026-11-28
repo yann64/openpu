@@ -1,10 +1,13 @@
+// SPDX-License-Identifier: MIT
 // openpu-cli — command-line front-end of libopenpu.
 
 #include "openpu/api_client.hpp"
+#include "openpu/app_update.hpp"
 #include "openpu/archive.hpp"
 #include "openpu/download.hpp"
 #include "openpu/storage.hpp"
 #include "openpu/usb.hpp"
+#include "openpu/version.hpp"
 #include "openpu/vin.hpp"
 
 #include <algorithm>
@@ -30,6 +33,7 @@ extern "C" void onSignal(int /*sig*/)
 void usage()
 {
     std::cerr << "usage: openpu-cli [--verbose] <command> [args]\n"
+                 "       openpu-cli --version\n"
                  "\n"
                  "commands:\n"
                  "  check <VIN>                       identify the head unit and list available updates\n"
@@ -43,6 +47,7 @@ void usage()
                  "                                    ERASE <device>, format FAT32 and write the update\n"
                  "  write-dir <dir> [--license F] <archive.tar>...\n"
                  "                                    write the update into an existing directory\n"
+                 "  app-update                        check for a newer OpenPU (exit status 10 if any)\n"
                  "  raw-devices <VIN>                 print the raw devices/{VIN} response\n"
                  "  raw-updates <VIN>                 print the raw getAvailableUpdate response\n"
                  "\n"
@@ -361,6 +366,22 @@ int run(std::vector<std::string> args)
         curlOptions.verbose = true;
         args.erase(args.begin());
     }
+    if (args.size() == 1 && (args[0] == "--version" || args[0] == "version")) {
+        std::cout << "openpu-cli " << openpu::versionDescription() << '\n';
+        return 0;
+    }
+    if (args.size() == 1 && args[0] == "app-update") {
+        auto transport = openpu::makeCurlTransport(curlOptions);
+        const auto release = openpu::checkForNewerRelease(*transport, openpu::AppUpdateConfig::fromEnvironment(),
+                                                          openpu::version());
+        if (!release) {
+            std::cout << "OpenPU " << openpu::version() << " is up to date\n";
+            return 0;
+        }
+        std::cout << "OpenPU " << release->version.toString() << " is available (this is " << openpu::version()
+                  << "): " << release->pageUrl << '\n';
+        return 10;
+    }
     if (args.size() == 1 && args[0] == "usb-list")
         return cmdUsbList();
     if (args.size() < 2) {
@@ -418,7 +439,9 @@ int main(int argc, char** argv)
                   << "): " << e.what() << '\n';
     } catch (const openpu::UsbError& e) {
         std::cerr << "\nUSB error: " << e.what() << '\n';
-    } catch (const openpu::StorageError& e) {
+    } catch (const openpu::NetworkError& e) {
+        std::cerr << "network error: " << e.what() << '\n';
+    } catch (const std::runtime_error& e) { // StorageError, ParseError, app-update errors...
         std::cerr << "error: " << e.what() << '\n';
     }
     return 1;

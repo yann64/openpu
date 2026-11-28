@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/archive.hpp"
 
 #include "test_util.hpp"

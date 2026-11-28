@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/http.hpp"
 
 #include <algorithm>
@@ -5,9 +6,8 @@
 #include <curl/curl.h>
 #include <mutex>
 
-#ifndef OPENPU_VERSION
-#define OPENPU_VERSION "dev"
-#endif
+#include "openpu/version.hpp"
+
 
 namespace openpu {
 
@@ -123,7 +123,7 @@ public:
     {
         globalInit();
         if (options_.userAgent.empty())
-            options_.userAgent = std::string("OpenPU/") + OPENPU_VERSION;
+            options_.userAgent = std::string("OpenPU/") + version();
     }
 
     HttpResponse perform(const HttpRequest& request) override

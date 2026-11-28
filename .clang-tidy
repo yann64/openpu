@@ -20,4 +20,7 @@ Checks: >
 WarningsAsErrors: ''
 HeaderFilterRegex: '.*/src/.*'
 FormatStyle: none
+CheckOptions:
+  # A dialog dismissed by the user ends in an intentionally empty catch marked with this word.
+  bugprone-empty-catch.IgnoreCatchWithKeywords: '@TODO;@FIXME;dismissed'
 ...

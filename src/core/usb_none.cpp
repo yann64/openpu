@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Fallback for platforms without a USB backend: listing and formatting are unavailable,
 // but writePayload() still works on an already prepared stick.
 

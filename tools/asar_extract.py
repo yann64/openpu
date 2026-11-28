@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Minimal read-only asar extractor: copies selected files out of an asar archive.
 
 usage: python -I asar_extract.py <app.asar> <out_dir> [prefix ...]

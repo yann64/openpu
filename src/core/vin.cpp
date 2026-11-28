@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/vin.hpp"
 
 #include <cctype>

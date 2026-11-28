@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # End-to-end USB test on Linux without a real stick: a sparse disk image is attached as a loop
 # device through UDisks2, `openpu-cli write-usb` formats and fills it, then the result is checked
 # with sfdisk / fsck.fat / mtools. Needs udisks2, dosfstools, mtools and, in a session without a

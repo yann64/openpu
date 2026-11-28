@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #include "openpu/storage.hpp"
 
 #include <algorithm>
@@ -15,7 +16,7 @@
 namespace openpu {
 
 namespace fs = std::filesystem;
-using json = nlohmann::json;
+using json = nlohmann::ordered_json; // keep the user's vehicle order
 
 namespace {
 
@@ -244,6 +245,8 @@ Settings Settings::load(const fs::path& file)
     const json doc = parseJson(readFile(file), file.string());
     s.language = str(doc, "language");
     s.downloadDir = str(doc, "downloadPath");
+    if (auto it = doc.find("checkAppUpdates"); it != doc.end() && it->is_boolean())
+        s.checkAppUpdates = it->get<bool>();
     auto p = doc.find("pendingDownload");
     if (p != doc.end() && p->is_object() && !str(*p, "vin").empty()) {
         PendingDownload d;
@@ -267,6 +270,7 @@ void Settings::save(const fs::path& file) const
         doc["language"] = language;
     if (!downloadDir.empty())
         doc["downloadPath"] = downloadDir.string();
+    doc["checkAppUpdates"] = checkAppUpdates;
     if (pending) {
         doc["pendingDownload"] = {
             {"vin", pending->vin},

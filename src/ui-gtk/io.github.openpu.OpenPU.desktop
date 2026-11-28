@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=OpenPU
+GenericName=Head unit updates
+GenericName[fr]=Mises à jour de l'autoradio
+Comment=Download firmware and map updates for Peugeot head units and prepare the USB stick
+Comment[fr]=Télécharger les mises à jour système et cartographie des autoradios Peugeot et préparer la clé USB
+Exec=openpu
+Icon=io.github.openpu.OpenPU
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Peugeot;NAC;RCC;GPS;map;firmware;USB;

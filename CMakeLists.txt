@@ -40,6 +40,11 @@ if(OPENPU_BUILD_CLI)
   add_subdirectory(src/cli)
 endif()
 
+if(OPENPU_UI_GTK)
+  add_subdirectory(src/ui-gtk)
+  add_subdirectory(po)
+endif()
+
 if(OPENPU_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)

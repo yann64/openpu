@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 #include "openpu/models.hpp"
@@ -74,6 +75,7 @@ struct PendingDownload {
 struct Settings {
     std::string language;               ///< empty: follow the system locale
     std::filesystem::path downloadDir;  ///< empty: paths::defaultDownloadDir()
+    bool checkAppUpdates = true;        ///< look for a newer OpenPU at startup
     std::optional<PendingDownload> pending;
 
     std::filesystem::path effectiveDownloadDir() const;
