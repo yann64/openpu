@@ -144,6 +144,21 @@ La licence est téléchargée **sans reprise** (`electron-dl`). Si le fichier ex
 `<install>/proxy.json` : `{http_proxy, https_proxy, no_proxy}`. OpenPU utilise les variables
 d'environnement standard (libcurl les gère nativement).
 
-## 4. Mise à jour de l'application elle-même
+## 4. Observations sur l'API réelle (capture du 2026-11-28)
+- **Passerelle** (`X-Global-Transaction-ID`, de type IBM DataPower) : les réponses n'ont **pas de
+  `Content-Length`**, et la passerelle ferme la connexion TLS **sans `close_notify`**. OpenSSL 3
+  signale alors `unexpected eof while reading` (curl : code 56), alors que le corps est complet. Chromium
+  tolère ce cas, et OpenPU aussi, mais uniquement pour un corps délimité par la fermeture de la connexion.
+- Le JSON échappe `=` et `&` en `=` / `&` dans les URL. Il faut donc toujours décoder avant d'analyser.
+- `ecuType` réels : `NAC_EUR_WAVE2`, `NAC_EUR_WAVE4`, RCC (voir les fixtures).
+- `updateDate` est au format `yyyy-MM-dd HH:mm:ss.S`. `updateSize` est une chaîne.
+- **Cartographie NAC** : `updateURL` pointe directement vers le CDN TomTom
+  (`https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_<ver>-NAC_EUR_WAVE2.tar`), et `licenseURL` est vide.
+- `installerURL` est présent au niveau racine (une URL `UpdateDownload` sur `majestic.mpsa.com`). Son rôle est inconnu
+  et l'app d'origine ne l'utilise pas.
+- Un VIN inexistant renvoie **404** avec un corps HTML.
+- Aucun en-tête particulier n'est requis : le User-Agent est libre, et HTTP/1.1 suffit (pas de négociation h2).
+
+## 5. Mise à jour de l'application elle-même
 electron-updater, fournisseur générique `https://d1tik0o5ahgjm.cloudfront.net/peugeot/latest.yml`.
 Hors périmètre pour OpenPU.
