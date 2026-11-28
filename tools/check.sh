@@ -28,7 +28,8 @@ fi
 if command -v clang-tidy >/dev/null; then
     step "clang-tidy"
     # Only our sources; compile_commands.json comes from the debug build.
-    find "$SRC/src" -name '*.cpp' -not -path '*/ui-*' -print0 |
+    # Only files of this build: usb_haiku.cpp / usb_none.cpp are not compiled on Linux.
+    find "$SRC/src" -name '*.cpp' -not -path '*/ui-*' -not -name 'usb_haiku.cpp' -not -name 'usb_none.cpp' -print0 |
         xargs -0 clang-tidy -p "$OUT/debug" --quiet --warnings-as-errors='*'
 fi
 

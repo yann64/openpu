@@ -9,6 +9,14 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 ### Added
 - Haiku development VM tooling: `tools/haiku-vm.sh` (Haiku R1/beta6 x86_64 under QEMU/KVM, with a
   virtual USB stick) and `tools/qmp.py` (headless screenshots, clicks and typing through QMP).
+- Haiku USB backend (Storage Kit disk device API): lists USB drives, writes an MBR with one FAT32
+  partition at 1 MiB, mounts, unmounts and ejects. Validated end to end in the VM.
+- The core library and `openpu-cli` build and pass all unit tests on Haiku R1/beta6 x86_64.
+
+### Fixed
+- Archive extraction failed when the destination path contained a symbolic link (e.g. `/tmp` on
+  Haiku).
+- `tools/release.sh` produced empty release notes.
 
 ## [0.2.0] - 2026-11-28
 

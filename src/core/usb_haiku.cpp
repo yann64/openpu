@@ -12,6 +12,8 @@
 #include <Path.h>
 #include <String.h>
 
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 
@@ -21,7 +23,12 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr off_t kPartitionOffset = 1024 * 1024; // 1 MiB, like the Linux backend
+constexpr off_t kPartitionOffset = off_t{1024} * 1024; // 1 MiB, like the Linux backend
+// Partition type as named by the "intel" partitioning add-on (MBR type 0x0c, as on Linux).
+// Not kPartitionTypeFAT32: that one is the *file system* name ("FAT32 File System").
+constexpr const char* kMbrTypeFat32Lba = "FAT 32-bit, LBA-mapped";
+// The intel add-on rejects a NULL parameter string when the job runs; DriveSetup always sends this.
+constexpr const char* kMbrChildParameters = "active false\n";
 
 std::string statusText(status_t s)
 {
@@ -31,6 +38,14 @@ std::string statusText(status_t s)
 [[noreturn]] void fail(const std::string& what, status_t status)
 {
     throw UsbError(UsbError::Kind::Failed, what + ": " + statusText(status));
+}
+
+/// Step tracing on stderr when OPENPU_DEBUG is set (diagnosing disk device jobs).
+void trace(const std::string& step)
+{
+    static const bool enabled = std::getenv("OPENPU_DEBUG") != nullptr; // NOLINT(concurrency-mt-unsafe)
+    if (enabled)
+        (void)std::fprintf(stderr, "[usb_haiku] %s\n", step.c_str());
 }
 
 bool startsWith(const char* s, const char* prefix)
@@ -61,7 +76,7 @@ bool hostsBootVolume(BDiskDevice& device)
 partition_id parseId(const std::string& id)
 {
     try {
-        return static_cast<partition_id>(std::stol(id));
+        return static_cast<partition_id>(std::stoi(id));
     } catch (const std::exception&) {
         throw UsbError(UsbError::Kind::Failed, "invalid drive id " + id);
     }
@@ -121,27 +136,82 @@ public:
         if (device.GetPath(&path) != B_OK || !startsWith(path.Path(), "/dev/disk/usb/") || hostsBootVolume(device))
             throw UsbError(UsbError::Kind::Failed, drive.device + " is not a removable USB drive");
 
+        trace("unmount");
         unmountAll(device);
+
+        const bool hasMbr = device.ContentType() != nullptr && std::strcmp(device.ContentType(), kPartitionTypeIntel) == 0;
+        trace(std::string("content type: ") + (device.ContentType() != nullptr ? device.ContentType() : "(none)"));
+        if (device.ContentType() != nullptr && !hasMbr) {
+            // Other content (GPT, a file system without partition table...): erase it in its own
+            // transaction. Uninitialize + Initialize in one transaction hangs the disk device
+            // manager on Haiku R1/beta6.
+            if ((s = device.PrepareModifications()) != B_OK)
+                fail("cannot modify " + drive.device, s);
+            if ((s = device.Uninitialize()) != B_OK || (s = device.CommitModifications()) != B_OK) {
+                device.CancelModifications();
+                fail("cannot erase " + drive.device, s);
+            }
+            if ((s = roster.GetDeviceWithID(id, &device)) != B_OK)
+                fail("USB drive " + drive.device + " not found", s);
+        }
+
+        if (hasMbr && device.CountChildren() > 0) {
+            // Keep the existing MBR and drop its partitions (Uninitialize would hang, see above).
+            // Own transaction too: freed space is not reusable within the same transaction.
+            if ((s = device.PrepareModifications()) != B_OK)
+                fail("cannot modify " + drive.device, s);
+            for (int32 i = device.CountChildren() - 1; i >= 0 && s == B_OK; --i) {
+                trace("delete partition " + std::to_string(i));
+                s = device.DeleteChild(i);
+            }
+            if (s != B_OK || (s = device.CommitModifications()) != B_OK) {
+                device.CancelModifications();
+                fail("cannot delete the existing partitions", s);
+            }
+            if ((s = roster.GetDeviceWithID(id, &device)) != B_OK)
+                fail("USB drive " + drive.device + " not found", s);
+        }
+
+        trace("prepare modifications");
         if ((s = device.PrepareModifications()) != B_OK)
             fail("cannot modify " + drive.device, s);
         try {
-            if (device.ContentType() != nullptr && (s = device.Uninitialize()) != B_OK)
-                fail("cannot erase the partition table", s);
-            if ((s = initialize(&device, "intel", kPartitionTypeIntel, nullptr, nullptr)) != B_OK)
-                fail("cannot create the MBR partition table", s);
+            if (!hasMbr) {
+                trace("initialize intel");
+                if ((s = initialize(&device, "intel", kPartitionTypeIntel, nullptr, nullptr)) != B_OK)
+                    fail("cannot create the MBR partition table", s);
+            }
 
             off_t start = kPartitionOffset;
             off_t size = device.Size() - start;
             BString name;
-            if ((s = device.ValidateCreateChild(&start, &size, kPartitionTypeFAT32, &name, nullptr)) != B_OK)
+            if ((s = device.ValidateCreateChild(&start, &size, kMbrTypeFat32Lba, &name, kMbrChildParameters)) != B_OK)
                 fail("cannot create the FAT32 partition", s);
-            BPartition* child = nullptr;
-            if ((s = device.CreateChild(start, size, kPartitionTypeFAT32, nullptr, nullptr, &child)) != B_OK)
+            trace("create child at " + std::to_string(start) + " size " + std::to_string(size));
+            if ((s = device.CreateChild(start, size, kMbrTypeFat32Lba, nullptr, kMbrChildParameters)) != B_OK)
                 fail("cannot create the FAT32 partition", s);
-            if ((s = initialize(child, "fat", "FAT32 File System", label.c_str(), "fat 32\n")) != B_OK)
-                fail("cannot format the FAT32 partition", s);
+            trace("commit partition table");
             if ((s = device.CommitModifications()) != B_OK)
-                fail("cannot write the changes to " + drive.device, s);
+                fail("cannot write the partition table to " + drive.device, s);
+        } catch (...) {
+            device.CancelModifications();
+            throw;
+        }
+
+        // Format in a separate transaction: initializing a partition created in the same
+        // transaction fails when the job runs ("Invalid Argument").
+        if ((s = roster.GetDeviceWithID(id, &device)) != B_OK || device.CountChildren() == 0)
+            fail("the new partition is not visible", s != B_OK ? s : B_ENTRY_NOT_FOUND);
+        if ((s = device.PrepareModifications()) != B_OK)
+            fail("cannot modify " + drive.device, s);
+        try {
+            trace("initialize fat");
+            // No parameters: the FAT driver picks FAT32 for volumes this size (checked by the e2e test).
+            if ((s = initialize(device.ChildAt(0), "fat", "FAT32 File System", label.c_str(), nullptr)) != B_OK)
+                fail("cannot format the FAT32 partition", s);
+            trace("commit format");
+            if ((s = device.CommitModifications()) != B_OK)
+                fail("cannot format " + drive.device, s);
         } catch (...) {
             device.CancelModifications();
             throw;

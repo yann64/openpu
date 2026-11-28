@@ -186,13 +186,21 @@ std::uint64_t tarPayloadSize(const fs::path& path)
     return total;
 }
 
-void extractTar(const fs::path& path, const fs::path& destination, const ArchiveProgressCallback& onProgress,
+void extractTar(const fs::path& path, const fs::path& requestedDestination, const ArchiveProgressCallback& onProgress,
                 const CancelToken* cancel)
 {
     std::error_code ec;
-    fs::create_directories(destination, ec);
+    fs::create_directories(requestedDestination, ec);
     if (ec)
-        throw ArchiveError(ArchiveError::Kind::Io, "cannot create " + destination.string() + ": " + ec.message());
+        throw ArchiveError(ArchiveError::Kind::Io,
+                           "cannot create " + requestedDestination.string() + ": " + ec.message());
+    // ARCHIVE_EXTRACT_SECURE_SYMLINKS rejects a symlink anywhere in the target path, including the
+    // destination itself (e.g. /tmp is a symlink on Haiku). Resolve the destination first so that
+    // only links *inside* it are refused.
+    const fs::path destination = fs::canonical(requestedDestination, ec);
+    if (ec)
+        throw ArchiveError(ArchiveError::Kind::Io,
+                           "cannot resolve " + requestedDestination.string() + ": " + ec.message());
 
     ReadPtr a = openTar(path);
     WritePtr w(archive_write_disk_new());
