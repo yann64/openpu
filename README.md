@@ -8,7 +8,7 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 > Independent project, not affiliated with Stellantis or Peugeot. The names mentioned are
 > trademarks of their respective owners.
 
-- Repository: https://github.com/yann64/openpu (mirror: https://git.barbel.synology.me/yann64/opu)
+- Repository: https://github.com/yann64/openpu
 - License: [MIT](LICENSE)
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 
