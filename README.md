@@ -20,7 +20,7 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - [x] GTK4 UI (Linux): complete workflow, preferences, new-version check
 - [x] Versioning (`--version`, About dialog, `vX.Y.Z` tags, GitHub releases)
 - [x] gettext translations (English, French)
-- [ ] Haiku USB support (Storage Kit)
+- [x] Haiku: core library, CLI and USB support (Storage Kit), validated in a Haiku R1/beta6 VM
 - [ ] Haiku UI
 - [x] GitHub Actions continuous integration (Linux x86_64 + arm64)
 - [ ] Linux packages: `.deb`, Flatpak and AppImage; Haiku: `.hpkg`

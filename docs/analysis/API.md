@@ -148,7 +148,7 @@ variables (natively supported by libcurl).
   `Content-Length`**, and the gateway closes the TLS connection **without `close_notify`**. OpenSSL 3
   then reports `unexpected eof while reading` (curl error 56) although the body is complete. Chromium
   tolerates it; so does OpenPU, but only for bodies delimited by the connection close.
-- The JSON escapes `=` and `&` as `=` / `&` in URLs: always decode before parsing.
+- The JSON escapes `=` and `&` as `003d` / `0026` in URLs: always decode before parsing.
 - Real `ecuType` values: `NAC_EUR_WAVE2`, `NAC_EUR_WAVE4`, RCC (see the test fixtures).
 - `updateDate` uses the `yyyy-MM-dd HH:mm:ss.S` format. `updateSize` is a string.
 - **NAC maps**: `updateURL` points directly to the TomTom CDN
