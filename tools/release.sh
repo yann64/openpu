@@ -26,7 +26,8 @@ sed -i "s/^## \[Unreleased\]$/## [Unreleased]\n\n## [$VERSION] - $TODAY/" CHANGE
 sed -i "s|^\[Unreleased\]: \(.*\)/compare/v[0-9.]*\.\.\.HEAD$|[Unreleased]: \1/compare/v$VERSION...HEAD\n[$VERSION]: \1/releases/tag/v$VERSION|" CHANGELOG.md
 
 git add CMakeLists.txt CHANGELOG.md
-git commit -q -m "release: v$VERSION"
+# RELEASE_TRAILER: optional trailer lines appended to the release commit message (e.g. co-authors).
+git commit -q -m "release: v$VERSION" ${RELEASE_TRAILER:+-m "$RELEASE_TRAILER"}
 NOTES=$(awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^(## |\[)/ {exit} on {print}' CHANGELOG.md)
 git tag -a "v$VERSION" -m "OpenPU $VERSION" -m "$NOTES"
 echo "tagged v$VERSION (previous: ${PREVIOUS:-none})"
