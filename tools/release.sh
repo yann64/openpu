@@ -28,7 +28,11 @@ sed -i "s|^\[Unreleased\]: \(.*\)/compare/v[0-9.]*\.\.\.HEAD$|[Unreleased]: \1/c
 git add CMakeLists.txt CHANGELOG.md
 # RELEASE_TRAILER: optional trailer lines appended to the release commit message (e.g. co-authors).
 git commit -q -m "release: v$VERSION" ${RELEASE_TRAILER:+-m "$RELEASE_TRAILER"}
-NOTES=$(awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^(## |\[)/ {exit} on {print}' CHANGELOG.md)
+# Plain string comparison (not a regex: "[" and "." in the heading would be special).
+NOTES=$(awk -v v="$VERSION" 'index($0, "## [" v "]") == 1 {on=1; next}
+    on && (index($0, "## ") == 1 || index($0, "[") == 1) {exit}
+    on {print}' CHANGELOG.md | sed -e '/./,$!d')
+[ -n "$NOTES" ] || { echo "no release notes found for $VERSION in CHANGELOG.md" >&2; exit 1; }
 git tag -a "v$VERSION" -m "OpenPU $VERSION" -m "$NOTES"
 echo "tagged v$VERSION (previous: ${PREVIOUS:-none})"
 
