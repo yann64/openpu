@@ -6,6 +6,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-29
+
 ### Added
 - Flatpak: manifest (`packaging/flatpak`, GNOME 51 runtime, gtkmm stack built from source,
   UDisks2 and stick mount point permissions) and `Flatpak` workflow building tested bundles for
@@ -88,7 +90,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Quality: doctest unit tests, ASan/UBSan, valgrind, clang-tidy, cppcheck (`tools/check.sh`),
   end-to-end USB test on a loop image (`tools/e2e-usb.sh`).
 
-[Unreleased]: https://github.com/yann64/openpu/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/yann64/openpu/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/yann64/openpu/releases/tag/v1.0.0
 [0.3.0]: https://github.com/yann64/openpu/releases/tag/v0.3.0
 [0.2.0]: https://github.com/yann64/openpu/releases/tag/v0.2.0
 [0.1.0]: https://github.com/yann64/openpu/releases/tag/v0.1.0
