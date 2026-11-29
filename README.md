@@ -28,7 +28,7 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - [x] Linux packages: Debian package (`cpack -G DEB`) and AppImage (`tools/appimage.sh`)
 - [x] `Release` workflow: `.deb`, AppImage and `openpu-cli` tarball for x86_64 and arm64
 - [x] Haiku package (`tools/haiku-package.sh`) and HaikuPorts recipe template
-- [ ] Flatpak
+- [x] Flatpak (`packaging/flatpak`, bundles built by the `Flatpak` workflow)
 - [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on)
 
 ## Architecture
@@ -70,6 +70,17 @@ into `~/.cache/openpu-appimage`.
 The `Release` GitHub workflow builds the Debian package, the AppImage and a `openpu-cli` tarball
 for x86_64 and arm64. On a `vX.Y.Z` tag it attaches them to the release, and a manual run keeps
 them as workflow artifacts.
+
+Flatpak: `packaging/flatpak/io.github.openpu.OpenPU.yml` uses the GNOME 51 runtime and builds the
+gtkmm stack. It asks for the network, UDisks2 on the system bus (formatting the stick, through
+polkit), the download folder and the stick mount points (`/media`, `/run/media`):
+```sh
+flatpak-builder --user --install --force-clean build-flatpak packaging/flatpak/io.github.openpu.OpenPU.yml
+flatpak run io.github.openpu.OpenPU
+```
+The `Flatpak` workflow builds `.flatpak` bundles for x86_64 and aarch64, tests them, and attaches
+them to the release of a `vX.Y.Z` tag. Install a bundle with
+`flatpak install --user OpenPU-<version>-<arch>.flatpak` (the GNOME 51 runtime comes from Flathub).
 
 ## Building (Haiku)
 ```sh

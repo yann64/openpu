@@ -6,6 +6,11 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+### Added
+- Flatpak: manifest (`packaging/flatpak`, GNOME 51 runtime, gtkmm stack built from source,
+  UDisks2 and stick mount point permissions) and `Flatpak` workflow building tested bundles for
+  x86_64 and aarch64, attached to the release of every `vX.Y.Z` tag.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
