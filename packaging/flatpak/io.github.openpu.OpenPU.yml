@@ -8,6 +8,8 @@ runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
 command: openpu
+# Keep the translations in the app: a single-file bundle does not carry the .Locale extension.
+separate-locales: false
 finish-args:
   - --share=network          # Majestic API and downloads
   - --share=ipc
