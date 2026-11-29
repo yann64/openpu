@@ -1,3 +1,5 @@
+<p align="center"><img src="data/icons/png/openpu-128.png" width="128" height="128" alt="OpenPU logo"></p>
+
 # OpenPU
 
 A free and native client to download updates for Peugeot head units
@@ -81,5 +83,8 @@ the Locale preferences. To add a language:
    interfaces.
 
 ## Tools
+- `tools/make_icons.py`: generates the application icon (original artwork, MIT like the rest of
+  the project) from a single description: `data/icons/openpu.svg`, a simplified variant for 16 and
+  24 px, `openpu.hvif` for Haiku and PNG files from 16 to 512 px. Standard library only.
 - `tools/asar_extract.py`: minimal, read-only asar extractor used to study the reference
   application. Extracted sources stay **outside the repository**.

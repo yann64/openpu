@@ -16,8 +16,12 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
   adding a vehicle, updates, download folder, resumable download, USB stick, writing, installation
   guide), Preferences window, About window and new-version check. It uses the gettext catalogs of
   the GTK interface, and the language of the Locale preferences by default.
+- Application icon: an original shield with a "PU" monogram, as SVG, HVIF (embedded in the Haiku
+  executable) and PNG from 16 to 512 px (installed in the hicolor icon theme on Linux), generated
+  by `tools/make_icons.py`.
 
 ### Fixed
+- Translations were installed in `/<language>/LC_MESSAGES` instead of the locale directory.
 - Archive extraction failed when the destination path contained a symbolic link (e.g. `/tmp` on
   Haiku).
 - `tools/release.sh` produced empty release notes.

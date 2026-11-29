@@ -4,6 +4,8 @@ resource app_signature "application/x-vnd.openpu-OpenPU";
 
 resource app_flags B_SINGLE_LAUNCH;
 
+resource vector_icon $"@OPENPU_HVIF_HEX@";
+
 resource app_version {
 	major  = @PROJECT_VERSION_MAJOR@,
 	middle = @PROJECT_VERSION_MINOR@,

@@ -94,6 +94,11 @@ MainWindow::MainWindow()
 {
     set_title("OpenPU");
     set_default_size(640, 520);
+    // Installed icon from the hicolor theme; the build tree has a copy for uninstalled runs.
+    auto theme = Gtk::IconTheme::get_for_display(get_display());
+    if (!theme->has_icon("io.github.openpu.OpenPU"))
+        theme->add_search_path(OPENPU_BUILD_ICONDIR);
+    set_icon_name("io.github.openpu.OpenPU");
 
     try {
         store_.load();

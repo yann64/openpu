@@ -1,5 +1,6 @@
 # Translations (gettext). Source strings are English; add a language by adding <lang>.po and
 # listing it in LINGUAS.
+include(GNUInstallDirs)
 find_package(Gettext)
 if(NOT GETTEXT_FOUND)
   message(WARNING "gettext (msgfmt) not found: translations are not built")

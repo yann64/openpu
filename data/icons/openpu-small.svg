@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>OpenPU</title>
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="32" y1="4" x2="32" y2="60">
+      <stop offset="0" stop-color="#2563b8"/>
+      <stop offset="1" stop-color="#163a6b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M12 4 L52 4 C54.2 4 56 5.8 56 8 L56 34 C56 49 45 57 32 61 C19 57 8 49 8 34 L8 8 C8 5.8 9.8 4 12 4Z"/>
+  <path fill="#ffffff" d="M15 19 L23 19 C26.9 19 29 22.1 29 26 C29 29.9 26.9 33 23 33 L21 33 L21 41 L15 41Z"/>
+  <path fill="url(#bg)" d="M21 24 L23 24 C24.1 24 25 24.9 25 26 C25 27.1 24.1 28 23 28 L21 28Z"/>
+  <path fill="#ffffff" d="M33 19 L39 19 L39 33 C39 34.1 39.9 35 41 35 C42.1 35 43 34.1 43 33 L43 19 L49 19 L49 33 C49 37.4 45.4 41 41 41 C36.6 41 33 37.4 33 33Z"/>
+</svg>

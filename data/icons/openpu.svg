@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>OpenPU</title>
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="32" y1="4" x2="32" y2="60">
+      <stop offset="0" stop-color="#2563b8"/>
+      <stop offset="1" stop-color="#163a6b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M12 4 L52 4 C54.2 4 56 5.8 56 8 L56 34 C56 49 45 57 32 61 C19 57 8 49 8 34 L8 8 C8 5.8 9.8 4 12 4Z"/>
+  <path fill="#ffffff" d="M14 6.85 L50 6.85 C51.98 6.85 53.6 8.47 53.6 10.45 L53.6 33.85 C53.6 47.35 43.7 54.55 32 58.15 C20.3 54.55 10.4 47.35 10.4 33.85 L10.4 10.45 C10.4 8.47 12.02 6.85 14 6.85Z"/>
+  <path fill="url(#bg)" d="M14.8 7.99 L49.2 7.99 C51.09 7.99 52.64 9.54 52.64 11.43 L52.64 33.79 C52.64 46.69 43.18 53.57 32 57.01 C20.82 53.57 11.36 46.69 11.36 33.79 L11.36 11.43 C11.36 9.54 12.91 7.99 14.8 7.99Z"/>
+  <path fill="#ffffff" d="M15 15 L23 15 C26.9 15 29 18.1 29 22 C29 25.9 26.9 29 23 29 L21 29 L21 37 L15 37Z"/>
+  <path fill="url(#bg)" d="M21 20 L23 20 C24.1 20 25 20.9 25 22 C25 23.1 24.1 24 23 24 L21 24Z"/>
+  <path fill="#ffffff" d="M33 15 L39 15 L39 29 C39 30.1 39.9 31 41 31 C42.1 31 43 30.1 43 29 L43 15 L49 15 L49 29 C49 33.4 45.4 37 41 37 C36.6 37 33 33.4 33 29Z"/>
+  <path fill="#8ec5ff" d="M30 41 L34 41 L34 47 L39 47 L32 54 L25 47 L30 47Z"/>
+</svg>
