@@ -6,6 +6,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Added
 - Haiku development VM tooling: `tools/haiku-vm.sh` (Haiku R1/beta6 x86_64 under QEMU/KVM, with a
   virtual USB stick) and `tools/qmp.py` (headless screenshots, clicks and typing through QMP).
@@ -81,6 +83,7 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Quality: doctest unit tests, ASan/UBSan, valgrind, clang-tidy, cppcheck (`tools/check.sh`),
   end-to-end USB test on a loop image (`tools/e2e-usb.sh`).
 
-[Unreleased]: https://github.com/yann64/openpu/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yann64/openpu/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/yann64/openpu/releases/tag/v0.3.0
 [0.2.0]: https://github.com/yann64/openpu/releases/tag/v0.2.0
 [0.1.0]: https://github.com/yann64/openpu/releases/tag/v0.1.0
