@@ -12,6 +12,10 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Haiku USB backend (Storage Kit disk device API): lists USB drives, writes an MBR with one FAT32
   partition at 1 MiB, mounts, unmounts and ejects. Validated end to end in the VM.
 - The core library and `openpu-cli` build and pass all unit tests on Haiku R1/beta6 x86_64.
+- Haiku graphical interface (Interface Kit): the same screens as the GTK interface (vehicles,
+  adding a vehicle, updates, download folder, resumable download, USB stick, writing, installation
+  guide), Preferences window, About window and new-version check. It uses the gettext catalogs of
+  the GTK interface, and the language of the Locale preferences by default.
 
 ### Fixed
 - Archive extraction failed when the destination path contained a symbolic link (e.g. `/tmp` on

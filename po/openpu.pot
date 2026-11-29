@@ -1,401 +1,450 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the openpu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: openpu\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 05:53+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src\ui-gtk\main_window.cpp:54
+#: src/ui-gtk/main_window.cpp:54 src/ui-haiku/main_window.cpp:185
 msgid "Crony (navigation)"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:55
+#: src/ui-gtk/main_window.cpp:55 src/ui-haiku/main_window.cpp:186
 msgid "Crony (no navigation)"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:58
+#: src/ui-gtk/main_window.cpp:58 src/ui-haiku/main_window.cpp:189
 msgid "unknown head unit"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:63
-#, qt-format
+#: src/ui-gtk/main_window.cpp:63 src/ui-haiku/main_window.cpp:194
 msgid "version %1, %2"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:70
+#: src/ui-gtk/main_window.cpp:70 src/ui-haiku/main_window.cpp:200
 msgid "The update server cannot be reached. Check your Internet connection."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:73
+#: src/ui-gtk/main_window.cpp:73 src/ui-haiku/main_window.cpp:202
 msgid "The update server returned an error. Try again later."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:75
+#: src/ui-gtk/main_window.cpp:75 src/ui-haiku/main_window.cpp:203
 msgid "This VIN is not valid."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:104
+#: src/ui-gtk/main_window.cpp:104 src/ui-haiku/main_window.cpp:407
 msgid "Your saved data cannot be read"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:109
+#: src/ui-gtk/main_window.cpp:109 src/ui-haiku/main_window.cpp:720
+#: src/ui-haiku/main_window.cpp:807 src/ui-haiku/main_window.cpp:1071
 msgid "Back"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:113 src\ui-gtk\main_window.cpp:219
+#: src/ui-gtk/main_window.cpp:113 src/ui-gtk/main_window.cpp:219
+#: src/ui-haiku/main_window.cpp:279 src/ui-haiku/main_window.cpp:384
 msgid "Preferences"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:114
+#: src/ui-gtk/main_window.cpp:114 src/ui-haiku/main_window.cpp:385
 msgid "Check for a new version of OpenPU"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:115
+#: src/ui-gtk/main_window.cpp:115 src/ui-haiku/main_window.cpp:382
 msgid "About OpenPU"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:118
+#: src/ui-gtk/main_window.cpp:118
 msgid "Menu"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:181
+#: src/ui-gtk/main_window.cpp:181 src/ui-haiku/main_window.cpp:509
 msgid "OpenPU is up to date"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:182
-#, qt-format
+#: src/ui-gtk/main_window.cpp:182 src/ui-haiku/main_window.cpp:509
 msgid "Version %1 is the latest version."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:185
+#: src/ui-gtk/main_window.cpp:185 src/ui-haiku/main_window.cpp:513
 msgid "Cannot check for a new version"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:195
-#, qt-format
+#: src/ui-gtk/main_window.cpp:195 src/ui-haiku/main_window.cpp:526
 msgid "OpenPU %1 is available"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:197
-#, qt-format
+#: src/ui-gtk/main_window.cpp:197 src/ui-haiku/main_window.cpp:523
 msgid "You are using version %1. Do you want to download the new version?"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:201
+#: src/ui-gtk/main_window.cpp:201 src/ui-haiku/main_window.cpp:526
 msgid "Later"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:201 src\ui-gtk\main_window.cpp:625
+#: src/ui-gtk/main_window.cpp:201 src/ui-gtk/main_window.cpp:625
+#: src/ui-haiku/main_window.cpp:527 src/ui-haiku/main_window.cpp:790
 msgid "Download"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:231 src\ui-gtk\main_window.cpp:705
+#: src/ui-gtk/main_window.cpp:231 src/ui-gtk/main_window.cpp:705
+#: src/ui-haiku/main_window.cpp:308 src/ui-haiku/main_window.cpp:898
 msgid "Download folder"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:238 src\ui-gtk\main_window.cpp:608
+#: src/ui-gtk/main_window.cpp:238 src/ui-gtk/main_window.cpp:608
+#: src/ui-haiku/main_window.cpp:310 src/ui-haiku/main_window.cpp:803
 msgid "Change…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:247
+#: src/ui-gtk/main_window.cpp:247 src/ui-haiku/main_window.cpp:297
 msgid "Language"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:252
+#: src/ui-gtk/main_window.cpp:252 src/ui-haiku/main_window.cpp:293
 msgid "System language"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:258
+#: src/ui-gtk/main_window.cpp:258 src/ui-haiku/main_window.cpp:298
 msgid "The new language is used the next time OpenPU starts."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:271 src\ui-gtk\main_window.cpp:286 src\ui-gtk\main_window.cpp:718
+#: src/ui-gtk/main_window.cpp:271 src/ui-gtk/main_window.cpp:286
+#: src/ui-gtk/main_window.cpp:718 src/ui-haiku/main_window.cpp:565
 msgid "Cannot save the settings"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:279
+#: src/ui-gtk/main_window.cpp:279 src/ui-haiku/main_window.cpp:301
 msgid "Check for a new version of OpenPU at startup"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:338
-msgid "Download Peugeot head unit updates (system and navigation map) and prepare the USB stick, on Linux and Haiku.\n\nIndependent project, not affiliated with Stellantis or Peugeot."
+#: src/ui-gtk/main_window.cpp:338 src/ui-haiku/main_window.cpp:548
+msgid ""
+"Download Peugeot head unit updates (system and navigation map) and prepare "
+"the USB stick, on Linux and Haiku.\n"
+"\n"
+"Independent project, not affiliated with Stellantis or Peugeot."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:344
+#: src/ui-gtk/main_window.cpp:344 src/ui-haiku/main_window.cpp:556
 msgid "Source code"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:356
+#: src/ui-gtk/main_window.cpp:356 src/ui-haiku/main_window.cpp:574
 msgid "Cannot save the vehicle list"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:370
+#: src/ui-gtk/main_window.cpp:370 src/ui-haiku/main_window.cpp:635
 msgid "My vehicles"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:372
-msgid "Add your vehicle with its VIN (17 characters, on the registration document, field E)."
+#: src/ui-gtk/main_window.cpp:372 src/ui-haiku/main_window.cpp:623
+msgid ""
+"Add your vehicle with its VIN (17 characters, on the registration document, "
+"field E)."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:392 src\ui-gtk\main_window.cpp:486
+#: src/ui-gtk/main_window.cpp:392 src/ui-gtk/main_window.cpp:486
+#: src/ui-haiku/main_window.cpp:640 src/ui-haiku/main_window.cpp:710
 msgid "Add a vehicle"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:393 src\ui-gtk\main_window.cpp:457
+#: src/ui-gtk/main_window.cpp:393 src/ui-gtk/main_window.cpp:457
+#: src/ui-haiku/main_window.cpp:629 src/ui-haiku/main_window.cpp:683
 msgid "Remove"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:394
+#: src/ui-gtk/main_window.cpp:394 src/ui-haiku/main_window.cpp:630
 msgid "Check for updates"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:425
+#: src/ui-gtk/main_window.cpp:425 src/ui-haiku/main_window.cpp:655
 msgid "download not finished"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:455
-#, qt-format
+#: src/ui-gtk/main_window.cpp:455 src/ui-haiku/main_window.cpp:682
 msgid "Remove %1?"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:456
-msgid "Downloaded files that were not written to a USB stick yet are deleted too."
+#: src/ui-gtk/main_window.cpp:456 src/ui-haiku/main_window.cpp:683
+msgid ""
+"Downloaded files that were not written to a USB stick yet are deleted too."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:457 src\ui-gtk\main_window.cpp:741 src\ui-gtk\main_window.cpp:982
+#: src/ui-gtk/main_window.cpp:457 src/ui-gtk/main_window.cpp:741
+#: src/ui-gtk/main_window.cpp:982 src/ui-haiku/main_window.cpp:683
+#: src/ui-haiku/main_window.cpp:938 src/ui-haiku/main_window.cpp:1156
 msgid "Cancel"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:488
-msgid "The VIN (vehicle identification number) is written in field E of the registration document and at the bottom of the windscreen."
+#: src/ui-gtk/main_window.cpp:488 src/ui-haiku/main_window.cpp:711
+msgid ""
+"The VIN (vehicle identification number) is written in field E of the "
+"registration document and at the bottom of the windscreen."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:496
+#: src/ui-gtk/main_window.cpp:496 src/ui-haiku/main_window.cpp:699
 msgid "VIN"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:498
+#: src/ui-gtk/main_window.cpp:498 src/ui-haiku/main_window.cpp:702
 msgid "Name"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:503
+#: src/ui-gtk/main_window.cpp:503
 msgid "e.g. 208 or Family car"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:517
+#: src/ui-gtk/main_window.cpp:517 src/ui-haiku/main_window.cpp:704
 msgid "Add"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:535
+#: src/ui-gtk/main_window.cpp:535 src/ui-haiku/main_window.cpp:732
 msgid "A VIN has 17 characters and starts with VF3 or VR3."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:541
+#: src/ui-gtk/main_window.cpp:541 src/ui-haiku/main_window.cpp:737
 msgid "Checking the vehicle…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:558
+#: src/ui-gtk/main_window.cpp:558 src/ui-haiku/main_window.cpp:753
 msgid "This vehicle is unknown to the update service."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:562
+#: src/ui-gtk/main_window.cpp:562 src/ui-haiku/main_window.cpp:757
 msgid "This vehicle has no head unit that can be updated with a USB stick."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:604
+#: src/ui-gtk/main_window.cpp:604 src/ui-haiku/main_window.cpp:801
 msgid "Download folder:"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:617 src\ui-gtk\main_window.cpp:1118
+#: src/ui-gtk/main_window.cpp:617 src/ui-gtk/main_window.cpp:1118
+#: src/ui-haiku/main_window.cpp:789 src/ui-haiku/main_window.cpp:1287
 msgid "Installation guide"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:651
+#: src/ui-gtk/main_window.cpp:651 src/ui-haiku/main_window.cpp:835
 msgid "Looking for updates…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:685
+#: src/ui-gtk/main_window.cpp:685 src/ui-haiku/main_window.cpp:867
 msgid "No update is available: your head unit is up to date."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:688
+#: src/ui-gtk/main_window.cpp:688 src/ui-haiku/main_window.cpp:870
 msgid "Select the updates to download:"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:690 src\ui-gtk\main_window.cpp:803
+#: src/ui-gtk/main_window.cpp:690 src/ui-gtk/main_window.cpp:803
+#: src/ui-haiku/main_window.cpp:872 src/ui-haiku/main_window.cpp:979
 msgid "System (firmware)"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:695 src\ui-gtk\main_window.cpp:807
+#: src/ui-gtk/main_window.cpp:695 src/ui-gtk/main_window.cpp:807
+#: src/ui-haiku/main_window.cpp:877 src/ui-haiku/main_window.cpp:982
 msgid "Navigation map"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:736
+#: src/ui-gtk/main_window.cpp:736 src/ui-haiku/main_window.cpp:938
 msgid "Not enough free space"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:738
-#, qt-format
-msgid "%1 are needed in %2 but only %3 are free. If a previous download of these files is already in this folder, it will be resumed and may fit."
+#: src/ui-gtk/main_window.cpp:738 src/ui-haiku/main_window.cpp:935
+msgid ""
+"%1 are needed in %2 but only %3 are free. If a previous download of these "
+"files is already in this folder, it will be resumed and may fit."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:741
+#: src/ui-gtk/main_window.cpp:741 src/ui-haiku/main_window.cpp:938
 msgid "Download anyway"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:763
+#: src/ui-gtk/main_window.cpp:763 src/ui-haiku/main_window.cpp:958
 msgid "Downloading"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:765
-msgid "You can close the application: the download will resume where it stopped next time."
+#: src/ui-gtk/main_window.cpp:765 src/ui-haiku/main_window.cpp:954
+msgid ""
+"You can close the application: the download will resume where it stopped "
+"next time."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:786 src\ui-gtk\main_window.cpp:1014
+#: src/ui-gtk/main_window.cpp:786 src/ui-gtk/main_window.cpp:1014
+#: src/ui-haiku/main_window.cpp:952 src/ui-haiku/main_window.cpp:1168
 msgid "Stop"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:799 src\ui-gtk\main_window.cpp:849
+#: src/ui-gtk/main_window.cpp:799 src/ui-gtk/main_window.cpp:849
+#: src/ui-haiku/main_window.cpp:554 src/ui-haiku/main_window.cpp:976
+#: src/ui-haiku/main_window.cpp:1019
 msgid "License"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:799
+#: src/ui-gtk/main_window.cpp:799 src/ui-haiku/main_window.cpp:976
 msgid "waiting"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:812
+#: src/ui-gtk/main_window.cpp:812 src/ui-haiku/main_window.cpp:983
 msgid "Connecting…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:829
-#, qt-format
+#: src/ui-gtk/main_window.cpp:829 src/ui-haiku/main_window.cpp:999
 msgid "Cannot write the file: %1"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:830
-#, qt-format
+#: src/ui-gtk/main_window.cpp:830 src/ui-haiku/main_window.cpp:1000
 msgid "The download failed: %1"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:839
+#: src/ui-gtk/main_window.cpp:839 src/ui-haiku/main_window.cpp:1009
 msgid "Download interrupted"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:840
+#: src/ui-gtk/main_window.cpp:840 src/ui-haiku/main_window.cpp:1010
 msgid "The files already downloaded are kept; start again to resume."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:849
+#: src/ui-gtk/main_window.cpp:849 src/ui-haiku/main_window.cpp:1019
 msgid "done"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:859
-#, qt-format
+#: src/ui-gtk/main_window.cpp:859 src/ui-haiku/main_window.cpp:1027
 msgid "Time left: %1"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:861
-#, qt-format
+#: src/ui-gtk/main_window.cpp:861 src/ui-haiku/main_window.cpp:1029
 msgid "(connection lost, attempt %1)"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:886
+#: src/ui-gtk/main_window.cpp:886 src/ui-haiku/main_window.cpp:1062
 msgid "Prepare the USB stick"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:897 src\ui-gtk\main_window.cpp:970
+#: src/ui-gtk/main_window.cpp:897 src/ui-gtk/main_window.cpp:970
+#: src/ui-haiku/main_window.cpp:1147
 msgid "This USB stick is too small."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:901
+#: src/ui-gtk/main_window.cpp:901 src/ui-haiku/main_window.cpp:1066
 msgid "Refresh"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:910 src\ui-gtk\main_window.cpp:982
+#: src/ui-gtk/main_window.cpp:910 src/ui-gtk/main_window.cpp:982
+#: src/ui-haiku/main_window.cpp:1057 src/ui-haiku/main_window.cpp:1156
 msgid "Erase and write"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:920
+#: src/ui-gtk/main_window.cpp:920 src/ui-haiku/main_window.cpp:1081
 msgid "Computing the required size…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:934 src\ui-gtk\main_window.cpp:1055
+#: src/ui-gtk/main_window.cpp:934 src/ui-gtk/main_window.cpp:1055
+#: src/ui-haiku/main_window.cpp:1095 src/ui-haiku/main_window.cpp:1215
 msgid "A downloaded file is damaged"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:934 src\ui-gtk\main_window.cpp:1055
+#: src/ui-gtk/main_window.cpp:934 src/ui-gtk/main_window.cpp:1055
+#: src/ui-haiku/main_window.cpp:1095 src/ui-haiku/main_window.cpp:1215
 msgid "Download the update again."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:941
-#, qt-format
-msgid "Plug in a USB stick of at least %1. It will be completely erased and formatted (FAT32)."
+#: src/ui-gtk/main_window.cpp:941 src/ui-haiku/main_window.cpp:1102
+msgid ""
+"Plug in a USB stick of at least %1. It will be completely erased and "
+"formatted (FAT32)."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:956
+#: src/ui-gtk/main_window.cpp:956 src/ui-haiku/main_window.cpp:1118
 msgid "USB drives cannot be listed: "
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:961
+#: src/ui-gtk/main_window.cpp:961 src/ui-haiku/main_window.cpp:1126
 msgid "too small"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:964
+#: src/ui-gtk/main_window.cpp:964 src/ui-haiku/main_window.cpp:1054
+#: src/ui-haiku/main_window.cpp:1134
 msgid "No USB stick found. Plug one in, then refresh."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:980
-#, qt-format
+#: src/ui-gtk/main_window.cpp:980 src/ui-haiku/main_window.cpp:1155
 msgid "Erase %1?"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:981
+#: src/ui-gtk/main_window.cpp:981 src/ui-haiku/main_window.cpp:1155
 msgid "Everything on this USB stick will be lost."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1000
+#: src/ui-gtk/main_window.cpp:1000 src/ui-haiku/main_window.cpp:1173
 msgid "Writing the USB stick"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1001
+#: src/ui-gtk/main_window.cpp:1001 src/ui-haiku/main_window.cpp:1174
 msgid "Do not unplug the USB stick."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1026 src\ui-gtk\main_window.cpp:1072
+#: src/ui-gtk/main_window.cpp:1026 src/ui-gtk/main_window.cpp:1072
+#: src/ui-haiku/main_window.cpp:1188 src/ui-haiku/main_window.cpp:1234
 msgid "Checking the downloaded files…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1046
+#: src/ui-gtk/main_window.cpp:1046 src/ui-haiku/main_window.cpp:1206
 msgid "Permission to format the USB stick was refused."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1061
+#: src/ui-gtk/main_window.cpp:1061 src/ui-haiku/main_window.cpp:1221
 msgid "The USB stick could not be prepared"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1074
+#: src/ui-gtk/main_window.cpp:1074 src/ui-haiku/main_window.cpp:1236
 msgid "Formatting the USB stick…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1077
+#: src/ui-gtk/main_window.cpp:1077 src/ui-haiku/main_window.cpp:1240
 msgid "Copying the license…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1078
+#: src/ui-gtk/main_window.cpp:1078 src/ui-haiku/main_window.cpp:1243
 msgid "Copying the update…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1080
+#: src/ui-gtk/main_window.cpp:1080 src/ui-haiku/main_window.cpp:1245
 msgid "Ejecting the USB stick…"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1111
+#: src/ui-gtk/main_window.cpp:1111 src/ui-haiku/main_window.cpp:1281
 msgid "The USB stick is ready"
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1113
-msgid "You can unplug the USB stick. With the engine running, plug it into the vehicle and follow the instructions on the screen. The installation can take a long time: do not stop the engine."
+#: src/ui-gtk/main_window.cpp:1113 src/ui-haiku/main_window.cpp:1282
+msgid ""
+"You can unplug the USB stick. With the engine running, plug it into the "
+"vehicle and follow the instructions on the screen. The installation can take "
+"a long time: do not stop the engine."
 msgstr ""
 
-#: src\ui-gtk\main_window.cpp:1126
+#: src/ui-gtk/main_window.cpp:1126 src/ui-haiku/main_window.cpp:1277
 msgid "Finish"
+msgstr ""
+
+#: src/ui-haiku/main_window.cpp:387
+msgid "Quit"
+msgstr ""
+
+#: src/ui-haiku/main_window.cpp:897
+msgid "Select"
 msgstr ""

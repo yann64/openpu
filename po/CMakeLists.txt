@@ -24,5 +24,6 @@ if(XGETTEXT)
     COMMAND ${XGETTEXT} --keyword=_ --keyword=N_ --from-code=UTF-8 --package-name=openpu
             --add-comments=TRANSLATORS -o ${CMAKE_CURRENT_SOURCE_DIR}/openpu.pot
             ${PROJECT_SOURCE_DIR}/src/ui-gtk/main_window.cpp
+            ${PROJECT_SOURCE_DIR}/src/ui-haiku/main_window.cpp
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
 endif()
