@@ -6,6 +6,8 @@
 #include <Application.h>
 #include <LocaleRoster.h>
 #include <Message.h>
+#include <Path.h>
+#include <PathFinder.h>
 
 #include "i18n.hpp"
 
@@ -28,6 +30,18 @@ std::string preferredLanguage()
     if (languages.FindString("language", 0, &language) != B_OK || language == nullptr)
         return {};
     return language;
+}
+
+/// Translations directory: OPENPU_LOCALEDIR (build tree), else data/locale of the installation
+/// location holding the application (system or user packages), else the configured one.
+std::string localeDir()
+{
+    if (const char* dir = std::getenv("OPENPU_LOCALEDIR")) // NOLINT(concurrency-mt-unsafe): no thread yet
+        return dir;
+    BPath path;
+    if (BPathFinder().FindPath(B_FIND_PATH_DATA_DIRECTORY, "locale", B_FIND_PATH_EXISTING_ONLY, path) == B_OK)
+        return path.Path();
+    return OPENPU_LOCALEDIR;
 }
 
 class App : public BApplication {
@@ -60,8 +74,7 @@ int main()
     (void)setenv("LANGUAGE", language.c_str(), 1); // NOLINT(concurrency-mt-unsafe): no thread yet
     (void)setenv("LC_MESSAGES", "en_US.UTF-8", 0); // NOLINT(concurrency-mt-unsafe)
     (void)std::setlocale(LC_ALL, "");              // NOLINT(concurrency-mt-unsafe)
-    const char* localeDir = std::getenv("OPENPU_LOCALEDIR"); // NOLINT(concurrency-mt-unsafe): build tree
-    bindtextdomain(GETTEXT_PACKAGE, localeDir != nullptr ? localeDir : OPENPU_LOCALEDIR);
+    bindtextdomain(GETTEXT_PACKAGE, localeDir().c_str());
     bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
     textdomain(GETTEXT_PACKAGE);
 

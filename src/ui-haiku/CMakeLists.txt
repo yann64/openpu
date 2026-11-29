@@ -9,7 +9,7 @@ target_link_libraries(OpenPU PRIVATE openpu_core openpu_warnings be tracker shar
   $<$<BOOL:${INTL_LIBRARY}>:${INTL_LIBRARY}>)
 target_compile_definitions(OpenPU PRIVATE
   GETTEXT_PACKAGE="openpu"
-  OPENPU_LOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}")
+  OPENPU_LOCALEDIR="${CMAKE_INSTALL_PREFIX}/data/locale")
 # BeAPI headers trigger -Wshadow/-Wconversion noise we cannot fix.
 target_compile_options(OpenPU PRIVATE -Wno-shadow -Wno-conversion)
 
@@ -35,4 +35,20 @@ if(HAIKU_RC AND HAIKU_XRES)
     COMMAND ${HAIKU_MIMESET} -f $<TARGET_FILE:OpenPU>)
 endif()
 
-install(TARGETS OpenPU RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+# Haiku package layout: the application in apps/, a link in the Deskbar's Applications menu.
+install(TARGETS OpenPU RUNTIME DESTINATION apps)
+if(HAIKU_RC AND HAIKU_XRES)
+  # `cmake --install --strip` rewrites the ELF file and drops the appended resources (icon,
+  # signature, version): attach them again to the installed copy.
+  install(CODE "
+    set(app \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/apps/OpenPU\")
+    execute_process(COMMAND ${HAIKU_XRES} -o \"\${app}\" ${CMAKE_CURRENT_BINARY_DIR}/OpenPU.rsrc
+                    COMMAND_ERROR_IS_FATAL ANY)
+    execute_process(COMMAND ${HAIKU_MIMESET} -f \"\${app}\")
+  ")
+endif()
+install(CODE "
+  set(menu \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/data/deskbar/menu/Applications\")
+  file(MAKE_DIRECTORY \"\${menu}\")
+  file(CREATE_LINK ../../../../apps/OpenPU \"\${menu}/OpenPU\" SYMBOLIC)
+")

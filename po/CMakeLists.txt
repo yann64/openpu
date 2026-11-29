@@ -1,6 +1,11 @@
 # Translations (gettext). Source strings are English; add a language by adding <lang>.po and
 # listing it in LINGUAS.
 include(GNUInstallDirs)
+if(CMAKE_SYSTEM_NAME STREQUAL "Haiku")
+  set(OPENPU_INSTALL_LOCALEDIR data/locale) # Haiku package layout
+else()
+  set(OPENPU_INSTALL_LOCALEDIR ${CMAKE_INSTALL_LOCALEDIR})
+endif()
 find_package(Gettext)
 if(NOT GETTEXT_FOUND)
   message(WARNING "gettext (msgfmt) not found: translations are not built")
@@ -14,7 +19,7 @@ foreach(lang IN LISTS OPENPU_LINGUAS)
     COMMAND ${GETTEXT_MSGFMT_EXECUTABLE} --check -o ${mo} ${CMAKE_CURRENT_SOURCE_DIR}/${lang}.po
     DEPENDS ${lang}.po)
   list(APPEND OPENPU_MO_FILES ${mo})
-  install(FILES ${mo} DESTINATION ${CMAKE_INSTALL_LOCALEDIR}/${lang}/LC_MESSAGES)
+  install(FILES ${mo} DESTINATION ${OPENPU_INSTALL_LOCALEDIR}/${lang}/LC_MESSAGES)
 endforeach()
 add_custom_target(translations ALL DEPENDS ${OPENPU_MO_FILES})
 
