@@ -38,7 +38,8 @@ jobs:
           bundle: OpenPU.flatpak # artifact: OpenPU-<arch>.flatpak
           manifest-path: packaging/flatpak/io.github.openpu.OpenPU.yml
           arch: ${{ matrix.arch }}
-          cache-key: flatpak-builder-${{ matrix.arch }}-${{ hashFiles('packaging/flatpak/*.yml') }}
+          # A restored .flatpak-builder cache made the SDK update fail ("Invalid cross-device link").
+          cache: false
 
       - name: Smoke test
         run: |
