@@ -25,9 +25,10 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - [x] Haiku: core library, CLI and USB support (Storage Kit), validated in a Haiku R1/beta6 VM
 - [x] Haiku UI (Interface Kit): complete workflow, preferences, new-version check
 - [x] GitHub Actions continuous integration (Linux x86_64 + arm64)
-- [x] Debian package (`cpack -G DEB`)
-- [ ] AppImage (`tools/appimage.sh`, not validated yet), Flatpak; Haiku: `.hpkg`
-- [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on): release workflow ready
+- [x] Linux packages: Debian package (`cpack -G DEB`) and AppImage (`tools/appimage.sh`)
+- [x] `Release` workflow: `.deb`, AppImage and `openpu-cli` tarball for x86_64 and arm64
+- [ ] Flatpak; Haiku `.hpkg`
+- [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on)
 
 ## Architecture
 ```
