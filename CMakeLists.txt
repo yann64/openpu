@@ -55,3 +55,7 @@ if(OPENPU_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()
+
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "Haiku") # Haiku packages are built from a HaikuPorts recipe
+  include(cmake/Packaging.cmake)
+endif()

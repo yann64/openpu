@@ -19,6 +19,17 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Application icon: an original shield with a "PU" monogram, as SVG, HVIF (embedded in the Haiku
   executable) and PNG from 16 to 512 px (installed in the hicolor icon theme on Linux), generated
   by `tools/make_icons.py`.
+- Debian package through CPack (dependencies from `dpkg-shlibdeps`, `udisks2` recommended) and
+  AppStream metadata (`io.github.openpu.OpenPU.metainfo.xml`).
+- `tools/appimage.sh`: AppImage of the GTK interface and `openpu-cli` (linuxdeploy + GTK plugin).
+- `Release` GitHub workflow: Debian package, AppImage and `openpu-cli` tarball for Linux x86_64
+  and arm64, attached to the release of every `vX.Y.Z` tag.
+
+### Changed
+- The GTK interface looks for its translations in `../share/locale` next to the executable first,
+  so that relocatable installs (AppImage) are translated.
+- `tools/release.sh` adds the release to the AppStream metadata and updates a GitHub release
+  that the release workflow created first.
 
 ### Fixed
 - Translations were installed in `/<language>/LC_MESSAGES` instead of the locale directory.

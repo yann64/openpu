@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<component type="desktop-application">
+  <id>io.github.openpu.OpenPU</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>OpenPU</name>
+  <summary>Download head unit updates and prepare the USB stick</summary>
+  <summary xml:lang="fr">Télécharger les mises à jour de l'autoradio et préparer la clé USB</summary>
+  <description>
+    <p>
+      OpenPU downloads the firmware and navigation map updates of Peugeot head units (NAC, RCC,
+      AIO, Crony) and prepares the installation USB stick: FAT32 formatting, license and update
+      files. Downloads resume where they stopped.
+    </p>
+    <p>
+      Independent project, not affiliated with Stellantis or Peugeot.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.openpu.OpenPU.desktop</launchable>
+  <url type="homepage">https://github.com/yann64/openpu</url>
+  <url type="bugtracker">https://github.com/yann64/openpu/issues</url>
+  <developer id="io.github.yann64">
+    <name>yann64 and the OpenPU contributors</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <requires>
+    <internet>always</internet>
+  </requires>
+  <releases>
+    <release version="0.2.0" date="2026-11-28"/>
+    <release version="0.1.0" date="2026-11-28"/>
+  </releases>
+</component>

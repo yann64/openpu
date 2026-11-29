@@ -25,8 +25,9 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - [x] Haiku: core library, CLI and USB support (Storage Kit), validated in a Haiku R1/beta6 VM
 - [x] Haiku UI (Interface Kit): complete workflow, preferences, new-version check
 - [x] GitHub Actions continuous integration (Linux x86_64 + arm64)
-- [ ] Linux packages: `.deb`, Flatpak and AppImage; Haiku: `.hpkg`
-- [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on)
+- [x] Debian package (`cpack -G DEB`)
+- [ ] AppImage (`tools/appimage.sh`, not validated yet), Flatpak; Haiku: `.hpkg`
+- [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on): release workflow ready
 
 ## Architecture
 ```
@@ -53,6 +54,20 @@ tools/e2e-usb.sh ../build-openpu/debug/src/cli/openpu-cli --license X.key update
 ```
 When running from the build tree, `OPENPU_LOCALEDIR=../build-openpu/debug/locale` lets the
 interface find its translations.
+
+## Packages (Linux)
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOPENPU_UI_GTK=ON
+cmake --build build && (cd build && cpack -G DEB)     # build/openpu_<version>_<arch>.deb
+tools/appimage.sh                                     # ./OpenPU-<version>-<arch>.AppImage
+```
+The Debian package gets its dependencies from `dpkg-shlibdeps` and recommends `udisks2`, which
+formats and mounts the USB stick. `tools/appimage.sh` downloads linuxdeploy and its GTK plugin
+into `~/.cache/openpu-appimage`.
+
+The `Release` GitHub workflow builds the Debian package, the AppImage and a `openpu-cli` tarball
+for x86_64 and arm64. On a `vX.Y.Z` tag it attaches them to the release, and a manual run keeps
+them as workflow artifacts.
 
 ## Building (Haiku)
 ```sh

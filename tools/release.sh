@@ -25,7 +25,11 @@ grep -q "^project(openpu VERSION $VERSION " CMakeLists.txt || { echo "cannot upd
 sed -i "s/^## \[Unreleased\]$/## [Unreleased]\n\n## [$VERSION] - $TODAY/" CHANGELOG.md
 sed -i "s|^\[Unreleased\]: \(.*\)/compare/v[0-9.]*\.\.\.HEAD$|[Unreleased]: \1/compare/v$VERSION...HEAD\n[$VERSION]: \1/releases/tag/v$VERSION|" CHANGELOG.md
 
-git add CMakeLists.txt CHANGELOG.md
+# AppStream metadata lists the releases, newest first.
+sed -i "s|^  <releases>$|  <releases>\n    <release version=\"$VERSION\" date=\"$TODAY\"/>|" data/io.github.openpu.OpenPU.metainfo.xml
+grep -q "<release version=\"$VERSION\"" data/io.github.openpu.OpenPU.metainfo.xml || { echo "cannot update the metainfo" >&2; exit 1; }
+
+git add CMakeLists.txt CHANGELOG.md data/io.github.openpu.OpenPU.metainfo.xml
 # RELEASE_TRAILER: optional trailer lines appended to the release commit message (e.g. co-authors).
 git commit -q -m "release: v$VERSION" ${RELEASE_TRAILER:+-m "$RELEASE_TRAILER"}
 # Plain string comparison (not a regex: "[" and "." in the heading would be special).
@@ -43,7 +47,12 @@ done
 GH=$(command -v gh || command -v gh.exe || true)
 [ -z "$GH" ] && [ -x "/c/Program Files/GitHub CLI/gh.exe" ] && GH="/c/Program Files/GitHub CLI/gh.exe"
 if [ -n "$GH" ]; then
-    printf '%s\n' "$NOTES" | "$GH" release create "v$VERSION" --verify-tag --title "OpenPU $VERSION" --notes-file -
+    # The release workflow may have created the release already (to attach the binaries).
+    if "$GH" release view "v$VERSION" >/dev/null 2>&1; then
+        printf '%s\n' "$NOTES" | "$GH" release edit "v$VERSION" --title "OpenPU $VERSION" --notes-file -
+    else
+        printf '%s\n' "$NOTES" | "$GH" release create "v$VERSION" --verify-tag --title "OpenPU $VERSION" --notes-file -
+    fi
 else
     echo "gh not found: create the GitHub release for v$VERSION by hand" >&2
 fi

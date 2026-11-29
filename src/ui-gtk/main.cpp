@@ -5,8 +5,31 @@
 
 #include <clocale>
 #include <cstdlib>
+#include <filesystem>
+#include <string>
+#include <system_error>
 #include <glibmm/i18n.h>
 #include <gtkmm/application.h>
+
+namespace {
+
+/// Translations directory: OPENPU_LOCALEDIR (build tree), else <prefix>/share/locale next to the
+/// executable when it exists (relocatable installs such as the AppImage), else the configured one.
+std::string localeDir()
+{
+    if (const char* dir = std::getenv("OPENPU_LOCALEDIR")) // NOLINT(concurrency-mt-unsafe): no thread yet
+        return dir;
+    std::error_code ec;
+    const auto exe = std::filesystem::read_symlink("/proc/self/exe", ec);
+    if (!ec) {
+        const auto dir = exe.parent_path().parent_path() / "share" / "locale";
+        if (std::filesystem::is_directory(dir, ec))
+            return dir.string();
+    }
+    return OPENPU_LOCALEDIR;
+}
+
+} // namespace
 
 int main(int argc, char* argv[])
 {
@@ -19,9 +42,7 @@ int main(int argc, char* argv[])
         // dismissed: the window reports unreadable settings itself
     }
     (void)std::setlocale(LC_ALL, ""); // NOLINT(concurrency-mt-unsafe): no thread yet
-    // OPENPU_LOCALEDIR lets a build-tree binary find its translations.
-    const char* localeDir = std::getenv("OPENPU_LOCALEDIR"); // NOLINT(concurrency-mt-unsafe)
-    bindtextdomain(GETTEXT_PACKAGE, localeDir != nullptr ? localeDir : OPENPU_LOCALEDIR);
+    bindtextdomain(GETTEXT_PACKAGE, localeDir().c_str());
     bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
     textdomain(GETTEXT_PACKAGE);
 
