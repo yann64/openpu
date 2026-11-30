@@ -6,6 +6,11 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+### Added
+- RPM package through CPack (`cpack -G RPM`, dependencies from rpmbuild's automatic
+  find-requires, `udisks2` suggested) for Fedora-based distributions, built in a Fedora container
+  by the `Release` workflow for x86_64 and arm64 and attached to every `vX.Y.Z` release.
+
 ## [1.0.1] - 2026-11-30
 
 ### Fixed

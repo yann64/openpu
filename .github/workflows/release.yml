@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
-# Release binaries for Linux x86_64 and arm64: Debian package, AppImage and a tarball of the
-# command-line tool. On a vX.Y.Z tag they are attached to the GitHub release (created here if
-# tools/release.sh has not created it yet); a manual run keeps them as workflow artifacts.
+# Release binaries for Linux x86_64 and arm64: Debian package, RPM package, AppImage and a
+# tarball of the command-line tool. On a vX.Y.Z tag they are attached to the GitHub release
+# (created here if tools/release.sh has not created it yet); a manual run keeps them as
+# workflow artifacts.
 name: Release
 
 on:
@@ -80,4 +81,60 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 ||
             gh release create "$TAG" --verify-tag --title "OpenPU ${TAG#v}" --notes-from-tag ||
             gh release view "$TAG" >/dev/null # the other architecture may have created it meanwhile
+          gh release upload "$TAG" out/* --clobber
+
+  rpm:
+    name: RPM ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags are needed for the version description
+
+      # Built inside a real Fedora container (not the Ubuntu host) so rpmbuild's automatic
+      # find-requires records dependency names/versions that actually exist on Fedora.
+      - name: Build, test and package in Fedora
+        run: |
+          docker run --rm -v "$PWD":/src -w /src fedora:45 bash -euxc '
+            dnf install -y --setopt=install_weak_deps=False \
+              gcc-c++ cmake ninja-build rpm-build pkgconf-pkg-config gettext git \
+              file desktop-file-utils librsvg2 \
+              libcurl-devel libarchive-devel json-devel glib2-devel gtkmm4.0-devel
+            git config --global --add safe.directory /src
+            cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+              -DOPENPU_WERROR=ON -DOPENPU_UI_GTK=ON
+            cmake --build build
+            ctest --test-dir build --output-on-failure
+            cd build && cpack -G RPM
+            rpm -qpi openpu-*.rpm
+          '
+
+      - name: Collect
+        run: |
+          mkdir -p out
+          mv build/openpu-*.rpm out/
+          (cd out && sha256sum * > SHA256SUMS-rpm-${{ matrix.arch }}.txt && ls -l)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openpu-rpm-${{ matrix.arch }}
+          path: out/*
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --title "OpenPU ${TAG#v}" --notes-from-tag ||
+            gh release view "$TAG" >/dev/null # the other architecture (or the linux job) may have created it meanwhile
           gh release upload "$TAG" out/* --clobber

@@ -25,8 +25,9 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - [x] Haiku: core library, CLI and USB support (Storage Kit), validated in a Haiku R1/beta6 VM
 - [x] Haiku UI (Interface Kit): complete workflow, preferences, new-version check
 - [x] GitHub Actions continuous integration (Linux x86_64 + arm64)
-- [x] Linux packages: Debian package (`cpack -G DEB`) and AppImage (`tools/appimage.sh`)
-- [x] `Release` workflow: `.deb`, AppImage and `openpu-cli` tarball for x86_64 and arm64
+- [x] Linux packages: Debian package, RPM package (`cpack -G DEB` / `-G RPM`) and AppImage
+      (`tools/appimage.sh`)
+- [x] `Release` workflow: `.deb`, `.rpm`, AppImage and `openpu-cli` tarball for x86_64 and arm64
 - [x] Haiku package (`tools/haiku-package.sh`) and HaikuPorts recipe template
 - [x] Flatpak (`packaging/flatpak`, bundles built by the `Flatpak` workflow)
 - [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on)
@@ -61,15 +62,18 @@ interface find its translations.
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOPENPU_UI_GTK=ON
 cmake --build build && (cd build && cpack -G DEB)     # build/openpu_<version>_<arch>.deb
+cmake --build build && (cd build && cpack -G RPM)     # build/openpu-<version>-<release>.<arch>.rpm
 tools/appimage.sh                                     # ./OpenPU-<version>-<arch>.AppImage
 ```
 The Debian package gets its dependencies from `dpkg-shlibdeps` and recommends `udisks2`, which
-formats and mounts the USB stick. `tools/appimage.sh` downloads linuxdeploy and its GTK plugin
-into `~/.cache/openpu-appimage`.
+formats and mounts the USB stick; the RPM package gets its dependencies from rpmbuild's automatic
+`find-requires` and suggests `udisks2` the same way, which only works when the RPM is built on a
+Fedora-based system (the `Release` workflow builds it in a Fedora container for that reason).
+`tools/appimage.sh` downloads linuxdeploy and its GTK plugin into `~/.cache/openpu-appimage`.
 
-The `Release` GitHub workflow builds the Debian package, the AppImage and a `openpu-cli` tarball
-for x86_64 and arm64. On a `vX.Y.Z` tag it attaches them to the release, and a manual run keeps
-them as workflow artifacts.
+The `Release` GitHub workflow builds the Debian package, the RPM package (in a Fedora container),
+the AppImage and a `openpu-cli` tarball for x86_64 and arm64. On a `vX.Y.Z` tag it attaches them
+to the release, and a manual run keeps them as workflow artifacts.
 
 Flatpak: `packaging/flatpak/io.github.openpu.OpenPU.yml` uses the GNOME 51 runtime and builds the
 gtkmm stack. It asks for the network, UDisks2 on the system bus (formatting the stick, through
