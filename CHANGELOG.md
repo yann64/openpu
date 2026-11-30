@@ -6,6 +6,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 - RPM package through CPack (`cpack -G RPM`, dependencies from rpmbuild's automatic
   find-requires, `udisks2` suggested) for Fedora-based distributions, built in a Fedora container
@@ -102,7 +104,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Quality: doctest unit tests, ASan/UBSan, valgrind, clang-tidy, cppcheck (`tools/check.sh`),
   end-to-end USB test on a loop image (`tools/e2e-usb.sh`).
 
-[Unreleased]: https://github.com/yann64/openpu/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/yann64/openpu/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/yann64/openpu/releases/tag/v1.1.0
 [1.0.1]: https://github.com/yann64/openpu/releases/tag/v1.0.1
 [1.0.0]: https://github.com/yann64/openpu/releases/tag/v1.0.0
 [0.3.0]: https://github.com/yann64/openpu/releases/tag/v0.3.0
