@@ -115,6 +115,10 @@ jobs:
             ctest --test-dir build --output-on-failure
             cd build && cpack -G RPM
             rpm -qpi openpu-*.rpm
+            # The build ran as root; hand build/ back to the checkout'"'"'s owner (still root
+            # here, but visible as a plain UID/GID from outside the container) so the next,
+            # unprivileged step can move the package out of it.
+            chown -R --reference=/src /src/build
           '
 
       - name: Collect
