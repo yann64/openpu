@@ -6,6 +6,11 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+### Fixed
+- GUI: when only one of firmware/map has no available update (`updateRequestResult` other than
+  `"OK"`, e.g. the real-world `"No available update"` value), show an explicit message in place
+  of the missing checkbox instead of silently hiding it with no explanation.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

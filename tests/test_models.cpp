@@ -112,6 +112,13 @@ TEST_CASE("vehicle classification")
         UpdateListResponse ko;
         ko.requestResult = "KO";
         CHECK_FALSE(classifyVehicle(ko, devices({"RCC_EU"})).exists);
+        // Any value other than the literal "OK" is treated as unavailable, not just "KO" -
+        // the backend has been observed returning "No available update" for a single software
+        // type (see the "real NAC wave 4" test case below), and arbitrary/unknown strings must
+        // be handled the same way rather than tripping some hidden allow-list.
+        UpdateListResponse unexpected;
+        unexpected.requestResult = "No available update";
+        CHECK_FALSE(classifyVehicle(unexpected, devices({"RCC_EU"})).exists);
     }
 }
 
@@ -207,6 +214,14 @@ TEST_CASE("update selection")
     {
         CHECK_FALSE(pickUpdate(make({{"", "https://a/x"}}), "map-eur").has_value());
     }
+    SUBCASE("per-type result other than OK (including unrecognised strings) is rejected")
+    {
+        auto r = make({{"", "https://a/x"}});
+        for (const std::string result : {"KO", "No available update", "something unexpected"}) {
+            r.software.back().requestResult = result;
+            CHECK_FALSE(pickUpdate(r, "rcc-firmware").has_value());
+        }
+    }
 }
 
 TEST_CASE("real NAC wave 2 response (anonymised capture, 2026-11-28)")
@@ -228,4 +243,26 @@ TEST_CASE("real NAC wave 2 response (anonymised capture, 2026-11-28)")
     CHECK(sel.map->version == "31.0.0-r0");
     CHECK(sel.map->licenseUrl.empty()); // maps come without a license
     CHECK(sel.map->url.rfind("https://download-cde.tomtom.com/", 0) == 0);
+}
+
+TEST_CASE("real NAC wave 4 response: no firmware update available (anonymised capture, 2026-11-29)")
+{
+    // updateRequestResult can be "No available update", a third value besides "OK"/"KO" not seen
+    // in earlier fixtures; selectUpdates/pickUpdate must treat it the same as any other non-"OK"
+    // result.
+    const auto list = parseUpdateList(fixture("real_nac_wave4_updates.json"));
+    const auto dev = parseDevices(fixture("real_nac_wave4_devices.json"));
+
+    const VehicleCheck check = classifyVehicle(list, dev);
+    CHECK(check.exists);
+    CHECK(check.type == HeadUnitType::Nac);
+    CHECK(check.guideKey == "path_guide_wave_4");
+
+    const AvailableUpdates sel = selectUpdates(list, HeadUnitType::Nac);
+    CHECK_FALSE(sel.firmware.has_value()); // "No available update", not "OK"
+    REQUIRE(sel.map.has_value());
+    CHECK(sel.map->version == "21.0.0-r0");
+    CHECK(sel.map->size == 19021742080ULL);
+    CHECK(sel.map->licenseUrl.empty());
+    CHECK(sel.map->url == "https://download-cde.tomtom.com/OEM/PSA/MAP/PSA_map-eur_21.0.0-r0-NAC_EUR_WAVE4.tar");
 }

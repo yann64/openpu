@@ -871,13 +871,25 @@ void MainWindow::showUpdates(const AvailableUpdates& updates)
     if (updates.firmware) {
         firmwareCheck_->SetLabel((std::string(_("System (firmware)")) + " — " + updateText(*updates.firmware)).c_str());
         firmwareCheck_->SetValue(B_CONTROL_ON);
-        setVisible(firmwareCheck_, true);
+        firmwareCheck_->SetEnabled(true);
+    } else {
+        // No firmware update for this head unit (e.g. updateRequestResult != "OK") while a map
+        // update is available: say so explicitly instead of silently hiding the checkbox.
+        firmwareCheck_->SetLabel(_("No firmware update is available."));
+        firmwareCheck_->SetValue(B_CONTROL_OFF);
+        firmwareCheck_->SetEnabled(false);
     }
+    setVisible(firmwareCheck_, true);
     if (updates.map) {
         mapCheck_->SetLabel((std::string(_("Navigation map")) + " — " + updateText(*updates.map)).c_str());
         mapCheck_->SetValue(B_CONTROL_ON);
-        setVisible(mapCheck_, true);
+        mapCheck_->SetEnabled(true);
+    } else {
+        mapCheck_->SetLabel(_("No navigation map update is available."));
+        mapCheck_->SetValue(B_CONTROL_OFF);
+        mapCheck_->SetEnabled(false);
     }
+    setVisible(mapCheck_, true);
     updateDownloadButton();
 }
 

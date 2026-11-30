@@ -103,7 +103,12 @@ For Crony, the type is `crony_nonav` when the answer has a `crony2-software-nona
 }
 ```
 An update is used only if `requestResult == "OK"`, `updateRequestResult == "OK"`, `update` is not
-empty and `updateURL` is a valid URL.
+empty and `updateURL` is a valid URL. `requestResult`/`updateRequestResult` are not a closed
+enum of `"OK"`/`"KO"`: the backend has also been observed returning `"No available update"`
+(real capture, 2026-11-29, for a software type with no pending update) with an `update` array
+containing a single all-empty placeholder entry. Any value other than the exact string `"OK"` —
+known (`"KO"`, `"No available update"`) or not — must be, and already is, treated as "no update
+available" by the client.
 
 > Note: the original application sorts `update[]` with `a.updateDate - b.updateDate` on strings,
 > which yields `NaN`: the sort has no effect and `update[0]` is used. OpenPU also uses `update[0]`,

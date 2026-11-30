@@ -694,13 +694,25 @@ void MainWindow::showUpdates(const AvailableUpdates& updates)
     if (updates.firmware) {
         firmwareCheck_.set_label(Glib::ustring(_("System (firmware)")) + " — " + updateText(*updates.firmware));
         firmwareCheck_.set_active(true);
-        firmwareCheck_.set_visible(true);
+        firmwareCheck_.set_sensitive(true);
+    } else {
+        // No firmware update for this head unit (e.g. updateRequestResult != "OK") while a map
+        // update is available: say so explicitly instead of silently hiding the checkbox.
+        firmwareCheck_.set_label(_("No firmware update is available."));
+        firmwareCheck_.set_active(false);
+        firmwareCheck_.set_sensitive(false);
     }
+    firmwareCheck_.set_visible(true);
     if (updates.map) {
         mapCheck_.set_label(Glib::ustring(_("Navigation map")) + " — " + updateText(*updates.map));
         mapCheck_.set_active(true);
-        mapCheck_.set_visible(true);
+        mapCheck_.set_sensitive(true);
+    } else {
+        mapCheck_.set_label(_("No navigation map update is available."));
+        mapCheck_.set_active(false);
+        mapCheck_.set_sensitive(false);
     }
+    mapCheck_.set_visible(true);
     downloadButton_.set_sensitive(true);
 }
 
