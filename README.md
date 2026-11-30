@@ -14,25 +14,6 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - License: [MIT](LICENSE)
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 
-## Status
-- [x] Analysis of the existing application: see [`docs/analysis/`](docs/analysis/) (English,
-      [French](docs/analysis/API.fr.md))
-- [x] C++ core: VIN, Majestic API, resumable downloads, license, tar, settings, vehicles
-- [x] Linux USB support (UDisks2: listing, MBR + FAT32, mounting, ejecting) and writing the update
-- [x] `openpu-cli` command-line tool
-- [x] GTK4 UI (Linux): complete workflow, preferences, new-version check
-- [x] Versioning (`--version`, About dialog, `vX.Y.Z` tags, GitHub releases)
-- [x] gettext translations (English, French)
-- [x] Haiku: core library, CLI and USB support (Storage Kit), validated in a Haiku R1/beta6 VM
-- [x] Haiku UI (Interface Kit): complete workflow, preferences, new-version check
-- [x] GitHub Actions continuous integration (Linux x86_64 + arm64)
-- [x] Linux packages: Debian package, RPM package (`cpack -G DEB` / `-G RPM`) and AppImage
-      (`tools/appimage.sh`)
-- [x] `Release` workflow: `.deb`, `.rpm`, AppImage and `openpu-cli` tarball for x86_64 and arm64
-- [x] Haiku package (`tools/haiku-package.sh`) and HaikuPorts recipe template
-- [x] Flatpak (`packaging/flatpak`, bundles built by the `Flatpak` workflow)
-- [ ] x86_64 + arm64 binaries attached to every release (from 1.0.0 on)
-
 ## Architecture
 ```
 src/core      libopenpu: Majestic API, resumable downloads, tar, USB (UDisks2 / Haiku Storage Kit)
@@ -43,19 +24,37 @@ po/           translations (gettext)
 ```
 
 ## Building (Linux / WSL)
+
+Installing dependencies (Debian/Ubuntu and related):
+
 ```sh
 sudo apt install build-essential cmake ninja-build pkg-config libcurl4-openssl-dev \
     libarchive-dev nlohmann-json3-dev doctest-dev libglib2.0-dev libgtkmm-4.0-dev gettext \
     valgrind clang-tidy cppcheck
+```
+
+Building (debug):
+
+```sh
 cmake --preset debug -DOPENPU_UI_GTK=ON && cmake --build --preset debug && ctest --preset debug
-../build-openpu/debug/src/ui-gtk/openpu            # graphical interface
-../build-openpu/debug/src/cli/openpu-cli --version
+```
+
+Building (release):
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOPENPU_UI_GTK=ON
+```
+
+Testing:
+
+```sh
 tools/check.sh      # tests + ASan/UBSan + valgrind + clang-tidy + cppcheck
 
 # end-to-end USB test on a loop image (packages udisks2 dosfstools mtools)
 sudo tools/dev-polkit.sh install   # WSL/CI only: polkit without an agent
 tools/e2e-usb.sh ../build-openpu/debug/src/cli/openpu-cli --license X.key update.tar
 ```
+
 When running from the build tree, `OPENPU_LOCALEDIR=../build-openpu/debug/locale` lets the
 interface find its translations.
 
