@@ -15,7 +15,8 @@ It is an alternative to the official "Peugeot Update" application (Windows/macOS
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 
 ## Status
-- [x] Analysis of the existing application: see [`docs/analysis/`](docs/analysis/)
+- [x] Analysis of the existing application: see [`docs/analysis/`](docs/analysis/) (English,
+      [French](docs/analysis/API.fr.md))
 - [x] C++ core: VIN, Majestic API, resumable downloads, license, tar, settings, vehicles
 - [x] Linux USB support (UDisks2: listing, MBR + FAT32, mounting, ejecting) and writing the update
 - [x] `openpu-cli` command-line tool

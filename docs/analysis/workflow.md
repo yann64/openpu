@@ -1,5 +1,7 @@
 # Functional workflow of "Peugeot Update"
 
+*[Français](workflow.fr.md)*
+
 ## Screens (Angular)
 1. **Welcome** (`welcome`), can be hidden (`hideWelcome`).
 2. **Vehicles** (`vehicles`, `vehicle-editor`): list, add (VIN + name), delete, link to the PDF guide

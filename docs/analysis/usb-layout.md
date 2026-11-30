@@ -1,5 +1,7 @@
 # Preparing the USB stick
 
+*[Français](usb-layout.fr.md)*
+
 ## Formatting
 - File system: **FAT32**, MBR partition table (macOS: `diskutil eraseDisk FAT32 <LABEL> MBR`).
 - Label: the stick's current label, sanitised with `replace(/[^a-zA-Z0-9_]+/g,'')`, truncated to 11

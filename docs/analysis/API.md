@@ -1,5 +1,7 @@
 # Majestic API (PSA / Stellantis) as used by "Peugeot Update" 1.6.1
 
+*[Français](API.fr.md)*
+
 Sources: the TypeScript sources shipped in `resources/app.asar` (`src/environments`,
 `src/app/services/{vehicle,update}.service.ts`, `electron/{rangeDownload,downloadManagement}.ts`)
 and the log file `%APPDATA%\Peugeot Update\log.log`.
