@@ -6,6 +6,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-11-30
+
 ### Fixed
 - GUI: when only one of firmware/map has no available update (`updateRequestResult` other than
   `"OK"`, e.g. the real-world `"No available update"` value), show an explicit message in place
@@ -95,7 +97,8 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 - Quality: doctest unit tests, ASan/UBSan, valgrind, clang-tidy, cppcheck (`tools/check.sh`),
   end-to-end USB test on a loop image (`tools/e2e-usb.sh`).
 
-[Unreleased]: https://github.com/yann64/openpu/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/yann64/openpu/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/yann64/openpu/releases/tag/v1.0.1
 [1.0.0]: https://github.com/yann64/openpu/releases/tag/v1.0.0
 [0.3.0]: https://github.com/yann64/openpu/releases/tag/v0.3.0
 [0.2.0]: https://github.com/yann64/openpu/releases/tag/v0.2.0
