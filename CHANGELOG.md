@@ -6,6 +6,11 @@ complete; every release is an annotated git tag `vX.Y.Z` (see `tools/release.sh`
 
 ## [Unreleased]
 
+### Fixed
+- `Release` workflow: the new RPM job failed to attach its package on `v1.1.0` (root-owned
+  build output from the Fedora container couldn't be moved by the following step); fixed by
+  returning ownership to the checkout before the container exits.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
